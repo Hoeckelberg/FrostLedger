@@ -1,5 +1,6 @@
 name: Frost Ledger release
 on:
+  workflow_dispatch:
   push:
     tags: ['v*.*.*']
 permissions:
@@ -18,22 +19,32 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y lua5.1
           luac5.1 -p addon/FrostLedger/FrostLedger.lua
-          python3 build.py "$GITHUB_REF_NAME"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$GITHUB_REF_NAME" != v1.3.0 ]] || { echo "Already submitted manually"; exit 1; }
+            python3 build.py "$GITHUB_REF_NAME"
+          else
+            python3 build.py
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: FrostLedger
           path: FrostLedger-*.zip
-      - name: Publish to CurseForge
+      - name: Check Forever API and publish only on tag pushes
         env:
           CF_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PROJECT: '1875957'
         run: |
           set -euo pipefail
-          [[ "$PROJECT" =~ ^[0-9]+$ && -n "$CF_TOKEN" ]]
+          [[ -n "$CF_TOKEN" ]] || { echo "::error::Missing CF_API_TOKEN"; exit 1; }
           base=https://wow.curseforge.com/api
           auth="X-Api-Token: $CF_TOKEN"
           patch=$(awk '/^## Interface:/{n=$3+0;printf "%d.%d.%d",int(n/10000),int(n/100)%100,n%100}' addon/FrostLedger/FrostLedger.toc)
           id=$(curl -fsS -H "$auth" "$base/game/versions" | jq -er --arg p "$patch" '[.[] | select(.name==$p and .gameVersionTypeID==88568)] | if length==1 then .[0].id else error("Check Forever version") end')
+          echo "Found WoW Forever $patch (version $id) for project $PROJECT"
+          if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF_TYPE" != tag ]]; then
+            echo "Connection check complete. No upload."
+            exit 0
+          fi
           metadata=$(jq -nc --argjson id "$id" --rawfile notes CHANGELOG.md '{gameVersions:[$id],changelog:$notes,changelogType:"markdown",releaseType:"release"}')
           curl -fsS -H "$auth" --form-string "metadata=$metadata" -F "file=@FrostLedger-${GITHUB_REF_NAME#v}.zip" "$base/projects/$PROJECT/upload-file" | jq -e '.id'
 
