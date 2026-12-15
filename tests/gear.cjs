@@ -3,6 +3,10 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 for (const spec of ['arcane','frost']) {
+  const html = fs.readFileSync(spec==='arcane'?'website/arcane/index.html':'website/index.html','utf8');
+  for (const url of ['https://www.curseforge.com/wow/addons/frost-ledger','https://github.com/Hoeckelberg/FrostLedger']) {
+    assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'),spec+' missing '+url);
+  }
   const sources = ['arcane/magister', spec==='arcane'?'arcane/data':'data',
     spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','app'];
   const code = sources.map(f=>fs.readFileSync('website/'+f+'.js','utf8')).join('\n');

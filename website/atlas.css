@@ -23,6 +23,19 @@ progress,progress::-webkit-progress-bar{height:4px;background:#ffffff20}
 .companion{border-radius:0 0 12px 12px;margin:0 0 22px;padding:15px 32px;gap:10px}
 .companion>div{border-left:2px solid var(--ice);padding-left:14px}
 .companion small{color:var(--muted);font-size:13px}
+.project-links{display:flex;gap:10px}
+.project-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid var(--rim);border-radius:6px;color:var(--ink);font-size:14px;font-weight:600;background:#ffffff09}
+.project-links a:hover,.project-links a:focus-visible{background:var(--soft);border-color:var(--ice);text-decoration:none}
+.project-links svg{width:18px;height:18px;color:var(--ice)}
+.project-links a:first-child svg{color:#ff9968}
+@media(max-width:940px){
+ .companion>div{flex-basis:100%}
+ .project-links{margin-right:auto}
+}
+@media(max-width:700px){
+ .project-links{order:1;flex-basis:100%}
+ .project-links a,.companion button{flex:1 1 0;min-height:44px;padding-inline:5px}
+}
 .companion button,.primary,.actions button{border-radius:6px;min-height:42px}
 .workspace{gap:22px}
 h2,h3{font:normal 25px/1.2 Georgia,serif;letter-spacing:-.025em}
