@@ -1,0 +1,124 @@
+.draft {
+  --sc-canvas:var(--bg); --sc-surface:var(--surface); --sc-ink:var(--ink);
+  --sc-ink-soft:var(--muted); --sc-accent:var(--accent); --sc-accent-ink:var(--bg);
+  --sc-font-display:Spectral,Georgia,serif; --sc-font-text:"DM Sans",system-ui,sans-serif;
+  --rail-width:246px; --mast-height:66px; --rail-art:url("sidebar.webp");
+  --rail-focus:#163950;
+}
+[data-spec="arcane"] .draft {--rail-focus:#673a53}
+.draft .mast {
+  position:sticky;top:0;z-index:5;min-height:var(--mast-height);padding-inline:22px;
+  background:var(--surface);border-bottom-color:color-mix(in srgb,var(--accent-strong) 55%,var(--line));
+}
+.draft .brand .seal {
+  display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;
+  background:var(--surface-2);font-size:1.16rem;
+}
+.draft .mast nav {gap:4px}
+.draft .mast nav a,.live-link {min-height:36px;display:inline-flex;align-items:center;padding:5px 10px;border-radius:4px}
+.draft .mast nav a[aria-current] {background:var(--surface-2);color:var(--ink)}
+.live-link {font-size:.875rem;border:1px solid var(--line);white-space:nowrap}
+.draft .journal {
+  grid-template-columns:var(--rail-width) minmax(345px,1.35fr) minmax(345px,1fr);
+  max-width:1770px;min-height:calc(100vh - var(--mast-height));min-height:calc(100dvh - var(--mast-height));
+}
+.draft .rail {
+  position:sticky;top:var(--mast-height);align-self:start;min-height:calc(100vh - var(--mast-height));
+  min-height:calc(100dvh - var(--mast-height));isolation:isolate;padding:23px 13px 10px;
+}
+.rail-content {position:relative;z-index:1}
+.rail-frame {position:absolute;inset:auto 0 0;height:min(56%,430px);overflow:hidden;pointer-events:none}
+.rail-art {
+  position:absolute;inset:-22px 0;background-image:var(--rail-art);background-position:bottom center;
+  background-repeat:no-repeat;background-size:100% auto;opacity:.92;
+  mask-image:linear-gradient(to bottom,transparent 2%,black 46%);
+}
+.draft .rail h2 {margin-bottom:13px;font-size:1.35rem}
+.draft .route-link {padding:8px 7px;gap:6px}
+.draft .route-link[aria-current] {box-shadow:inset 3px 0 var(--rail-focus)}
+.draft .route-link-text {display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center}
+.route-link-text strong {margin-left:auto}
+.draft .rail-note {margin-top:12px}
+.draft .intro {position:relative;isolation:isolate;overflow:hidden;padding-block:25px 22px}
+.intro-decoration {
+  position:absolute;z-index:-1;pointer-events:none;width:214px;aspect-ratio:1;right:9px;top:-85px;border-radius:50%;
+  border:1px solid var(--line);
+  background:repeating-radial-gradient(circle,transparent 0 22px,color-mix(in srgb,var(--accent-strong) 27%,transparent) 23px 24px,transparent 25px 34px);
+  opacity:.8;
+}
+.draft .intro>p {position:relative}
+.draft .inventory,.draft .paths {padding-inline:clamp(12px,1.55vw,25px)}
+.draft .paths {
+  align-self:start;position:sticky;top:var(--mast-height);max-height:calc(100vh - var(--mast-height));
+  max-height:calc(100dvh - var(--mast-height));overflow:auto;scrollbar-width:thin;
+}
+.draft .path-toolbar {position:sticky;top:-20px;z-index:2;background:var(--surface);margin-inline:-6px;padding:8px 6px}
+.draft .route-detail,.draft .step {scroll-margin-top:69px}
+.loot-icon,.route-icon {
+  width:34px;height:34px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);flex:none;
+}
+.route-icon {width:24px;height:24px;border-color:var(--paper-line)}
+.source-icon {width:15px;height:15px;flex:none;border-radius:3px;object-fit:cover}
+.source-label,.draft .step-body strong {display:inline-flex;align-items:center;gap:5px}
+.source-label {overflow-wrap:anywhere;line-height:1.2}
+.route-badge {display:flex;gap:10px;align-items:center;margin:15px 0 7px}
+.route-badge .route-icon {width:32px;height:32px;border-color:var(--line)}
+.route-badge p {margin:0}
+.draft .item-title {display:flex;align-items:center;gap:9px}
+.item-label {min-width:0}
+.draft .item-row,.draft .table-head {
+  grid-template-columns:minmax(0,1fr) minmax(68px,.39fr) minmax(56px,.28fr) 24px;
+}
+.draft .item-row {min-height:52px}
+.draft .item-row>input {width:19px;height:19px}
+.draft .step {
+  position:relative;grid-template-columns:29px minmax(0,1fr);margin-left:3px;padding:11px 6px 12px 0;
+  border-top:1px solid var(--line);
+}
+.draft .step[data-next] {background:var(--surface-2);border-top-color:var(--accent-strong);border-radius:4px}
+.draft .step-index {position:relative;z-index:1;background:var(--surface)}
+.draft .step:not(:last-child)::before {
+  content:"";position:absolute;top:24px;bottom:-13px;left:14px;width:1px;background:var(--line);
+}
+.draft .step[data-next] .step-index {background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.draft #next-step {font-weight:700}
+.draft .item-detail {scroll-margin-top:calc(var(--mast-height) + 10px)}
+@media(prefers-reduced-motion:no-preference) {
+  .draft .route-link[aria-current] .route-icon,.draft .step[data-next] .step-index {
+    animation:register .18s ease-out both;
+  }
+  .draft .route-detail .route-badge {animation:register .17s ease-out both}
+  @keyframes register {from {transform:translateY(3px);opacity:.7} to {transform:none;opacity:1}}
+}
+@media(min-width:1001px) {
+  .draft .rail {display:block}
+}
+@media(max-width:1100px) and (min-width:1001px) {
+  .draft {--rail-width:205px}
+}
+@media(max-width:1000px) {
+  .draft .journal {display:block}
+  .draft .rail {display:none}
+  .draft .mast {gap:7px 12px;min-height:57px;padding:6px 13px}
+  .draft .mast p {display:none}
+  .draft .paths {position:static;max-height:none;overflow:visible}
+  .draft .path-toolbar {position:static}
+  .draft #gear,.draft #paths {scroll-margin-top:var(--mast-height)}
+  [data-view="gear"] .draft .paths,[data-view="paths"] .draft .equipment {display:none}
+}
+@media(max-width:460px) {
+  .draft {--mast-height:94px}
+  .draft .mast {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .draft .mast .brand {font-size:1.28rem}
+  .draft .mast nav {grid-row:2;grid-column:1/-1;margin:0}
+  .draft .mast nav a {flex:1;justify-content:center;min-height:40px}
+  .draft .live-link {min-height:33px;padding-inline:7px;font-size:.81rem}
+  .draft .item-row,.draft .table-head {grid-template-columns:minmax(0,1fr) 63px 51px 22px;gap:5px}
+  .loot-icon {width:26px;height:26px}
+  .source-label .source-icon {display:none}
+  .draft .step {scroll-margin-top:calc(var(--mast-height) + 5px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .draft .rail-art,.draft .intro-decoration {transform:none!important;opacity:1!important;transition:none!important}
+  .draft *, .draft *::before,.draft *::after {scroll-behavior:auto!important;animation:none!important}
+}

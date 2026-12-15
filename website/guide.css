@@ -1,0 +1,8 @@
+[data-spec="arcane"] .draft {--rail-art:url("/arcane/sidebar.webp")}
+.draft .mast .spec-switch {margin-left:0;border:1px solid var(--line);border-radius:6px;padding:2px;white-space:nowrap}
+.draft .spec-switch a[aria-current="page"] {background:var(--accent);color:var(--bg);font-weight:700}
+.draft .spec-switch a {min-height:32px}
+@media(max-width:460px) {
+  .draft .mast .spec-switch {grid-row:1;grid-column:2;display:flex}
+  .draft .spec-switch a {padding-inline:6px;font-size:.81rem}
+}

@@ -1,0 +1,28 @@
+// Item icon names from the WoW Forever item cache.
+const itemIcons = {
+  "eye": "inv_jewelry_talisman_08",
+  "turban": "inv_helmet_62",
+  "ring": "inv_jewelry_ring_24",
+  "shawl": "inv_shoulder_05",
+  "songstone": "inv_jewelry_ring_05",
+  "boots": "inv_boots_cloth_02",
+  "emblem": "inv_jewelry_talisman_09",
+  "legs": "inv_pants_13",
+  "hands": "inv_gauntlets_14",
+  "neck": "inv_jewelry_necklace_10",
+  "staff": "inv_jewelry_talisman_12",
+  "wand": "inv_misc_bone_taurenskull_01",
+  "bauble": "inv_misc_orb_04",
+  "bindings": "inv_jewelry_ring_23",
+  "gauntlets": "inv_gauntlets_17",
+  "tierlegs": "inv_pants_06",
+  "sandals": "inv_boots_02",
+  "mantle": "inv_shoulder_23",
+  "crown": "inv_crown_02",
+  "cloak": "inv_misc_cape_05",
+  "weak": "inv_misc_blizzcon09_graphicscard",
+  "sash": "inv_belt_29",
+  "archbelt": "inv_belt_31",
+  "archrobe": "inv_chest_cloth_38",
+  "sage": "inv_sword_51"
+};

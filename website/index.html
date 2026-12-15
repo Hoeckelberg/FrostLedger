@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-spec="frost" data-view="gear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost Ledger · WoW Forever</title>
+<meta name="description" content="Plane Dungeonsets und Raid-Ausrüstung für den Frost Mage in WoW Forever. Verfolge Items, Farmrouten und Questschritte.">
+<link rel="preload" href="/frost.webp" as="image">
+<link rel="stylesheet" href="/ledger.css">
+<link rel="stylesheet" href="/arcane/magister.css">
+<script defer src="/arcane/magister.js?v=13"></script>
+<script defer src="/data.js"></script>
+<script defer src="/draft/icons.js"></script>
+<link rel="stylesheet" href="/companion.css">
+<script defer src="/items.js?v=20261214"></script>
+<link rel="stylesheet" href="/atlas.css?v=14">
+<script defer src="/companion.js?v=13"></script>
+<script defer src="/endgame.js?v=13"></script>
+<script defer src="/app.js?v=14"></script>
+</head>
+<body id="top">
+<div class="realm" aria-hidden="true"><div class="weather"></div></div>
+<header class="mast"><div class="wrap">
+<a class="brand" href="/"><i data-icon="snow"></i>Frost Ledger</a>
+<nav aria-label="Ansicht"><a href="#gear" data-tab="gear"><i data-icon="shield"></i>Gear</a><a href="#dungeons" data-tab="dungeons"><i data-icon="keep"></i>Dungeons</a><a href="#paths" data-tab="paths"><i data-icon="book"></i>Quests</a><a href="#raids" data-tab="raids"><i data-icon="raid"></i>Raids</a></nav>
+<nav class="switch" aria-label="Spezialisierung"><a href="/" aria-current="page"><i data-icon="snow"></i>Frost</a><a href="/arcane/" ><i data-icon="arc"></i>Arcane</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<button id="motion" type="button" hidden></button>
+<div class="kicker">WoW Forever <b></b> Stufe 60</div>
+<h1>Frost Mage</h1>
+
+<div class="meters">
+<div><label for="gear-progress"><span id="meter-name">Pre-BiS</span> <strong id="gear-count"></strong></label><progress id="gear-progress"></progress></div>
+<div><label for="route-progress">Questschritte <strong id="route-count"></strong></label><progress id="route-progress"></progress></div>
+</div>
+</section>
+<div class="panel companion">
+<div><strong id="identity">Dein Charakter</strong><small id="summary">Vergleiche dein Gear mit deinen Zielen.</small></div>
+<button id="inspect" hidden>Mein Gear</button><button class="primary" id="importer">Gear importieren</button>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><form method="dialog"><button aria-label="Schließen">×</button></form><h2 id="modal-title"></h2><div id="body"></div></dialog>
+<div id="tip" hidden></div>
+<div class="workspace">
+<section class="panel" id="dungeons"><div class="heading"><i data-icon="keep"></i><h2>Dungeonplaner</h2></div><div id="plans"></div></section>
+<section class="panel" id="raids" aria-label="Raidroute"></section>
+<section class="panel" id="gear">
+<nav class="stages" aria-label="Ausrüstungsziel"><a href="#gear">Pre-BiS</a><a href="#sets">T0 &amp; T0.5</a><a href="#raid-gear">Raid-BiS</a></nav>
+<div id="stage-note"></div>
+<div class="heading"><i data-icon="shield"></i><h2 id="list-title">Pre-BiS</h2><span id="results" role="status"></span>
+<label class="toggle"><input id="hide" type="checkbox" role="switch">Nur offene</label></div>
+<div class="tools">
+<label class="search"><i data-icon="search"></i><input id="search" aria-label="Ausrüstung suchen" type="search" placeholder="Item, Slot oder Boss suchen"></label>
+<select id="filter" aria-label="Quelle"><option value="all">Alle Quellen</option></select>
+<select id="sort" aria-label="Sortierung"><option value="impact">Nach Nutzen</option><option value="fast">Nach Aufwand</option><option value="slot">Nach Slot</option><option value="power" disabled>Nach Zaubermacht</option></select>
+</div>
+<div class="table-head" aria-hidden="true"><span>Item</span><span>Quelle</span><span>Nutzen</span><span>Erhalten</span></div>
+<div id="gear-list"></div>
+<p class="footnote">Nutzen und Aufwand sind Richtwerte. Gegen Raidbosse zählen bis zu 17 % Spell Hit inklusive Talenten.</p>
+</section>
+<section class="panel" id="paths">
+<div class="heading"><i data-icon="book"></i><h2>Questpfade</h2></div>
+<select id="route-select" aria-label="Farmroute wechseln"></select>
+<div id="route-list"></div>
+</section>
+<aside class="panel"><div class="heading"><i data-icon="map"></i><h2>Farmrouten</h2><span id="num"></span></div>
+<div id="shortcut"></div><nav id="route-index" aria-label="Farmroute auswählen"></nav>
+<div class="guide"><a href="https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear" target="_blank" rel="noopener noreferrer">Wowhead Gear-Guide</a></div></aside>
+</div>
+</main>
+<footer class="wrap"><span>Frost Ledger · WoW Forever</span><span id="storage">Fortschritt in diesem Browser gespeichert</span></footer>
+</body></html>

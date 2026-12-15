@@ -1,0 +1,69 @@
+[data-view=dungeons] :is(#gear,#paths),html:not([data-view=dungeons]) #dungeons{display:none}
+.companion,.actions,.counter{display:flex;align-items:center;gap:12px}
+.companion{margin-bottom:20px;padding:15px var(--pad);flex-wrap:wrap}
+.companion>div{flex:1;min-width:180px;overflow-wrap:anywhere}
+:is(.companion,dialog,.zone) small{display:block;color:#b9c9de;font-size:.88rem;line-height:1.55}
+.companion button,.actions button,.primary,.counter button{padding:9px 14px;border:1px solid var(--rim);border-radius:8px;font-size:.93rem;font-weight:600;background:#ffffff09}
+button.primary{color:#081526;background:var(--ice)}
+.companion button:hover,.actions button:hover,.primary:hover,.counter button:hover{border-color:white;filter:brightness(1.12)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--rim);border-radius:16px;width:min(640px,95vw);padding:24px;max-height:88dvh;overflow-wrap:anywhere}
+dialog::backdrop{background:#010716ba;backdrop-filter:blur(4px)}
+dialog>form{float:right;font-size:1.7rem;line-height:1}
+dialog li,dialog p,dialog h3,.actions{margin:14px 0}
+dialog li,dialog p,#plans p{color:#c6d6ec;line-height:1.6}
+dialog ol{padding-left:22px}
+code{color:var(--gold)}
+textarea,.values input{background:#070e1c;border:1px solid var(--edge);border-radius:7px;padding:10px;width:100%;font-size:1rem}
+textarea{resize:vertical;min-height:110px;margin-bottom:10px}
+details{border-top:1px solid var(--edge);padding:12px 0}
+summary{cursor:pointer}
+summary b{color:var(--ice)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0;font-size:.87rem}
+.values input{margin-top:5px}
+#tip,.loot{border-radius:8px;border:1px solid #6e80aa;background:#060a18fa;padding:14px;line-height:1.6;color:#edf4ff;font-size:.93rem;overflow-wrap:anywhere}
+.loot,table{margin-bottom:15px}
+#tip{position:fixed;max-width:min(310px,90vw);z-index:10;pointer-events:none;box-shadow:0 10px 24px #0009}
+#tip div,.loot div,.plus{color:#76e6b3}
+.q3{color:#63afff}
+.q4{color:#cb91ff}
+.minus,#error{color:#ff9797}
+.neutral{color:#c4cfe0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td,th{text-align:right;border-bottom:1px solid var(--edge);padding:6px 0}
+td:first-child,th:first-child{text-align:left}
+#plans{padding:0 var(--pad) 18px}
+#plans p{font-size:.92rem;margin:0 0 12px}
+.zone{margin:18px 0;border-top:1px solid var(--rim);padding-top:16px}
+.zone h3{margin-top:0;font-size:1.35rem}
+.zone h3 small{display:inline;color:var(--gold);font:600 .85rem Arial,sans-serif}
+.target{display:grid;grid-template-columns:1fr 146px auto;align-items:center;gap:8px;border-top:1px solid var(--edge);padding:16px 0;margin-top:8px;font-size:.91rem}
+.target img{float:left;margin-right:10px}
+.target [data-go]{font-size:1rem;font-weight:bold;text-align:left;color:#e0eaff}
+.target [data-go]:hover{text-decoration:underline}
+.counter button{width:35px;height:36px;padding:0}
+.counter output{min-width:20px;text-align:center}
+button:disabled{opacity:.45}
+.item-row input:disabled{cursor:default}
+@media(max-width:1180px){
+.mast nav:first-of-type{gap:16px}
+.target{grid-template-columns:1fr auto}
+.target>div:first-child{grid-column:1/-1}
+}
+@media(max-width:940px){
+.mast nav:first-of-type a i{display:none}
+.mast nav:first-of-type{font-size:.87rem;gap:10px}
+}
+@media(max-width:790px){
+#tip{display:none!important}
+.companion{gap:10px}
+.companion>div{flex-basis:100%}
+.companion button{flex:1}
+.values{grid-template-columns:1fr 1fr}
+.mast nav:first-of-type{justify-content:space-between}
+}
+@media(max-width:500px){
+dialog{padding:15px}
+table{font-size:.8rem}
+.actions{flex-wrap:wrap}
+.companion button{font-size:.85rem;padding:10px 6px}
+}

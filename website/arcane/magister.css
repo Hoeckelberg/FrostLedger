@@ -1,0 +1,73 @@
+.mag,.mag-preview{margin:0 var(--pad) 22px;container-type:inline-size}
+.mag-banner,.mag-preview{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:20px;border-radius:12px;border:1px solid #795794;
+  background:linear-gradient(100deg,#211630 12%,#251443df 56%,#2111368f),url(/city.webp) center 42% / cover;
+}
+.mag-preview{justify-content:flex-start;color:var(--ink)}
+.mag-preview:hover{text-decoration:none;border-color:var(--ice)}
+.mag-preview strong{font: bold 1.28rem Georgia,serif}
+.mag-preview b{margin-left:auto;color:var(--ice);font-size:.92rem}
+.mag-preview small,.mag-banner strong{display:block;color:var(--gold);margin-top:5px;font-size:.94rem}
+.mag-icons{display:flex;padding-left:9px}
+.mag-icons img{width:44px;height:44px;margin-left:-9px;border-radius:9px;border:2px solid #a68ddb;box-shadow:0 2px 6px #000b}
+.mag-banner small{color:#dfcbff;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.875rem}
+.mag-banner h3{margin:5px 0;font-size:clamp(1.55rem,4.6cqi,2.1rem)}
+.mag-progress{min-width:110px;text-shadow:0 1px 5px #000}
+.mag-progress b{font-size:1.35rem}
+.mag-progress progress{margin-top:7px;--ice:var(--gold);background:#150e23}
+.mag-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:18px 0;background:#100c1e;border:1px solid #433459;border-radius:12px}
+.mag-switch button{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 3px;min-height:44px;border-radius:8px;color:#cebfdd;font-weight:600}
+.mag-switch button[aria-pressed=false]:hover{color:white;background:#ffffff0b}
+.mag-switch [aria-pressed=true]{color:white;background:#523777;box-shadow:inset 0 0 0 1px #ae89e7}
+.mag h4{margin:0;font-size:1.06rem}
+.mag h4 span{color:var(--ice)}
+.mag p{line-height:1.55;color:#d0c9df;margin:5px 0 14px}
+.mag p b{color:#f3ecff}
+.mag p a,.mag-links a{text-decoration:underline;text-underline-offset:3px}
+.mag-title,.mag-step label,.mag-loot a,.mag-links{display:flex;align-items:center;gap:10px}
+.mag-directions{padding:0 0 10px;border:0;border-bottom:1px solid var(--edge)}
+.mag-directions summary{font-weight:600;color:var(--ice);padding:4px 0 8px}
+.mag-directions h4{margin-top:10px}
+.mag-title{justify-content:space-between;flex-wrap:wrap;margin:16px 0 12px}
+.mag-title a,.mag-title span,.mag-links{font-size:.9rem}
+.mag-list{padding:0;margin:0 0 17px;list-style:none;display:grid;gap:10px}
+.mag .mag-step{display:block;overflow:hidden;padding:0;margin:0;border:1px solid #473857;background:#110d20a6;border-radius:12px}
+.mag-step[data-next]{border-color:#a786cf;box-shadow:inset 3px 0 var(--ice)}
+.mag .mag-step.done{border-color:#417267;background:#11282977}
+.mag-step label{cursor:pointer;min-height:46px;padding:10px 15px;background:#ffffff06}
+.mag-step label:hover{background:#ffffff0c}
+.mag-step input:checked{background:#83e5bd;border-color:#83e5bd}
+.mag-step .mag-check{font-size:.88rem;margin-left:auto;color:#b9aecb}
+.mag-step.done .mag-check,#mag-ready,.mag-compare span{color:#8ae5be;text-decoration:none;opacity:1}
+.mag-choices{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.mag-loot{display:grid;align-content:start;gap:10px;padding:15px;overflow-wrap:anywhere}
+.mag-loot+.mag-loot{border-left:1px solid var(--edge)}
+.mag-loot a{color:#86c4ff}
+.mag-loot img{width:50px;height:50px;outline:1px solid #61aaff;box-shadow:0 2px 13px #5576ff26}
+.mag-loot small,.mag-source span{display:block;color:#c5bbd6;font-size:.89rem}
+.mag-loot strong{font-size:1.08rem}
+.mag-source b{font-weight:600}
+.mag-loot:only-child{grid-template-columns:1fr 1fr;align-items:center}
+.mag-loot:only-child>small{grid-column:1/-1}
+.mag-compare summary{font-weight:600;color:var(--ice);padding:5px 0}
+.mag-compare p{margin:10px 0}
+.mag .mag-upgrade{border-top:1px solid var(--edge);padding-top:15px}
+.mag-links{gap:20px;flex-wrap:wrap}
+@container(max-width:540px){
+  .mag-choices,.mag-loot:only-child{grid-template-columns:1fr;grid-auto-flow:row}
+  .mag-loot+.mag-loot{border-left:0;border-top:1px solid var(--edge)}
+  .mag-switch button{font-size:.9rem;gap:5px}
+  .mag-step label{flex-wrap:wrap;gap:8px;font-size:.94rem}
+  .mag-step label strong{flex:1}
+  .mag-progress{width:100%}
+  .mag-banner{padding:15px}
+}
+@container(max-width:330px){
+  .mag-switch button :is(svg,img){display:none}
+}
+@media(max-width:620px){
+  .mag-preview{padding:14px;gap:10px}
+  .mag-preview b{margin-left:0}
+  .mag-icons img{width:36px;height:36px}
+}

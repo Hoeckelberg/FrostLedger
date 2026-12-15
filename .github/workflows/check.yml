@@ -1,0 +1,35 @@
+name: Check and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both guides
+        run: |
+          find website -name '*.js' -print0 | xargs -0 -n1 node --check
+          node tests/gear.cjs
+      - name: Check Lua and build the download
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+          luac5.1 -p addon/FrostLedger/FrostLedger.lua
+          python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: website/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: addon
+          path: FrostLedger-*.zip
+          if-no-files-found: error

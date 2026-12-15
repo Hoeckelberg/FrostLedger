@@ -1,0 +1,12 @@
+*.zip
+*.tar.gz
+*.log
+.env*
+*.pem
+__pycache__/
+.openai/
+WTF/
+SavedVariables/
+exports/
+node_modules/
+

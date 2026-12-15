@@ -1,0 +1,5 @@
+## Interface: 16001
+## Title: Frost Ledger
+## Notes: Export gear, bag targets and Onyxia access for Arcane and Frost Ledger. /fledger
+## Version: 1.3.0
+FrostLedger.lua
