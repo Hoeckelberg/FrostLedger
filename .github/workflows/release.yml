@@ -18,7 +18,8 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y lua5.1
-          luac5.1 -p addon/FrostLedger/FrostLedger.lua
+          luac5.1 -p addon/FrostLedger/*.lua
+          lua5.1 tests/assistant.lua
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             [[ "$GITHUB_REF_NAME" != v1.3.0 ]] || { echo "Already submitted manually"; exit 1; }
             python3 build.py "$GITHUB_REF_NAME"

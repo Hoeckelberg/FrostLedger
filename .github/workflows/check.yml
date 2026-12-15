@@ -21,7 +21,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y lua5.1
-          luac5.1 -p addon/FrostLedger/FrostLedger.lua
+          luac5.1 -p addon/FrostLedger/*.lua
+          lua5.1 tests/assistant.lua
           python3 build.py
       - uses: actions/upload-artifact@v4
         with:
@@ -39,7 +40,12 @@ jobs:
           mkdir -p public/site
           cp -R website/. public/site/
           printf '%s\n' "$GITHUB_SHA" > public/site/revision.txt
+          # Use a new path for the coordinated planner scripts (the proxy ignores ?v=).
+          cat public/site/{companion,endgame,planner,app}.js > public/site/ledger-17.js
+          node --check public/site/ledger-17.js
           for file in public/site/index.html public/site/arcane/index.html; do
+            sed -i -E '/<script defer src="\/(companion|endgame|planner)\.js[?]/d;s|/app.js[?]v=17|/ledger-17.js|' "$file"
+            grep -q 'ledger-17.js' "$file"
             # The live proxy drops query strings. Ship this small stylesheet with its markup.
             sed -i '/href="\/atlas\.css[?]/{
               i <style>

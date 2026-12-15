@@ -24,3 +24,11 @@ Du hast ein Setteil gefunden? Vergleiche es mit deiner Ausrüstung, bevor du den
 Die Website zeigt die Ausrüstung, ausgewählte Taschenfunde und den erkannten Onyxia-Zugang. Sie berechnet auch feste Zaubermacht- und Trefferboni der Magiersets. Spezialeffekte bitte im Spiel prüfen.
 
 Der Export enthält unter anderem Charaktername und Realm. Er bleibt bei dir, bis du ihn selbst kopierst. Beide Spezialisierungen nutzen im selben Browser das zuletzt importierte Profil. Nach einem Ausrüstungswechsel erneut exportieren.
+
+## 1.7 · Schnellstart
+
+- Nach dem Update WoW neu starten. Mit `/fledger arcane` (Standard) oder `/fledger frost` die Schule wählen. `/fledger tips` und `/fledger loot` schalten die Hinweise pro Charakter um. `/fledger help` zeigt den Status.
+- Die Lootmeldung gilt für Guide-Ziele im Beutefenster. Tooltips zeigen passive Differenzen für diese Ziele, bei zwei Ringen oder Schmuckstücken je Slot. Spezialeffekte, fehlende oder anders formulierte Werte im Spiel prüfen.
+- `/fledger` nach dem Laden der Raidinfo exportieren. Der Export enthält Namen gesperrter Raids, Reset-Zeit, Bossanzahl und verfügbare Killnamen, keine numerische Lockout-ID. Keine Zuordnung ist kein Nachweis für eine freie ID.
+- **Gear optimieren** vergleicht angelegte Items mit bekannten Taschenzielen oder optional weiteren Guide-Zielen. Hit-Gewichte sind Beispiele ohne Trefferlimit. Ergebnisse ändern den Import nicht.
+- **Dungeons** plant je Flügel höchstens einen Run. Passe die geschätzten Minuten an deine Gruppe an. **Raids** zeigt den Stand des letzten Imports und eine Tagesliste nach lokaler Browserzeit.

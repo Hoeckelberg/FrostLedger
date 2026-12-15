@@ -237,7 +237,8 @@ document.addEventListener('change', event => {
 window.addEventListener('storage', event => {
   if (event.key===profileKey || event.key===runKey || event.key===null) {
     refreshProfile();
-    if (event.key!==runKey) { buildGear();buildRoute();renderPlans(); }
+    if (event.key!==runKey) { buildGear();buildRoute(); }
+    renderPlans();
   }
   if (event.key !== storageKey && event.key !== null) return;
   try { progress = loadProgress(); } catch { return; }
@@ -254,6 +255,7 @@ byId('route-select').addEventListener('change',event => {
 for (const id of ['filter','sort','hide']) byId(id).addEventListener('change',buildGear);
 byId('search').addEventListener('input',buildGear);
 window.addEventListener('hashchange',followRouteHash);
+initPlanner();
 initCompanion();
 buildGear();
 buildRoute();

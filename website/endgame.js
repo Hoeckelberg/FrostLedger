@@ -183,11 +183,11 @@ function renderRaids(){
  const access=routeDone(onyRoute)===onyRoute.steps.length;
  const focused=document.activeElement?.closest('#raids [data-mark]')?.dataset.mark;
  byId('raids').innerHTML='<div class="heading">'+svg('raid')+'<h2>Raidroute</h2><a href="#raid-gear">Raid-BiS →</a></div>'+
- raidStops.map((r,i)=>{
+ dashboard()+raidStops.map((r,i)=>{
   const loot=raidItems.filter(g=>g.type===r.source);
   const done=r.tasks.filter(([key])=>completed('raid:'+key)).length;
   const checklist=r.tasks.map(([id,label])=>'<label class="raid-task">'+checkbox('raid:'+id,label)+'<span>'+label+'</span></label>').join('');
-  return '<article class="raid-stop"><header><b>0'+(i+1)+'</b><div><h3>'+r.title+'</h3><small>'+r.size+' Spieler · '+r.area+'</small></div><small class="raid-count">'+done+' / '+r.tasks.length+'</small></header>'+
+  return '<article class="raid-stop" tabindex="-1" id="raid-stop-'+i+'"><header><b>0'+(i+1)+'</b><div><h3>'+r.title+'</h3><small>'+r.size+' Spieler · '+r.area+'</small></div><small class="raid-count">'+done+' / '+r.tasks.length+'</small></header>'+
    (i===0?'<div class="access"><label>'+checkbox('access:ony','Onyxia-Zugang abgeschlossen')+' '+(access?'Zugang abgeschlossen':'Zugang bereits abgeschlossen?')+'</label><a href="#route-ony">Questreihe →</a></div>':'')+
    '<p>'+r.intro+'</p><div class="spoils">'+loot.map(g=>'<a data-loot="'+g.id+'" href="#loot-'+g.id+'">'+icon(itemIcons[g.id])+'<span>'+g.name+'<small>'+(completed(gearKey(g.id))?'✓ Erhalten · ':'')+g.boss+'</small></span></a>').join('')+'</div>'+
    '<div class="tasks">'+checklist+'</div><div class="links">'+external('Raidguide ↗',wow+'guide/raids/'+r.page+'-overview')+(i<2?external('Token-Quests ↗',tierOneGuide):'')+'</div></article>';

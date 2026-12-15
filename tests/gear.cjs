@@ -8,7 +8,7 @@ for (const spec of ['arcane','frost']) {
     assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'),spec+' missing '+url);
   }
   const sources = ['arcane/magister', spec==='arcane'?'arcane/data':'data',
-    spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','app'];
+    spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','planner','app'];
   const code = sources.map(f=>fs.readFileSync('website/'+f+'.js','utf8')).join('\n');
   const start = code.indexOf("byId('route-select').innerHTML =");
   assert.ok(start>0);
@@ -34,6 +34,33 @@ for (const spec of ['arcane','frost']) {
     profile=sample([mk(16686,1),mk(16683,9)]);
     assert.equal(compare(find(16689)).setSP,18);
     assert.throws(()=>validate('invalid'));
+    const goals=equipmentGoals();
+    const pickGoal=id=>goals.find(i=>i.id===id);
+    assert.ok(goals.every(i=>i.slot&&Number.isFinite(bonus(i))));
+    const startGear=sample([mk(16686,1),{...mk(1,9),sp:6},{...mk(2,10),sp:13}]).items;
+    const optimized=optimize(startGear,[pickGoal(16683),pickGoal(16684)],0);
+    assert.equal(totals(optimized).sp,36);
+    assert.equal(setStats(optimized).sp,18);
+    const staff=sample([{...mk(3,16),sp:100,two:true}]).items;
+    const combo=optimize(staff,[pickGoal(22383),pickGoal(18316)],0);
+    assert.equal(combo.length,2);
+    assert.equal(optimize(staff,[pickGoal(18316)],0).length,1);
+    const full=optimize([],goals,10);
+    assert.ok(full.length<=17);
+    assert.ok(!full.some(i=>i.two)||!full.some(i=>i.slot===17));
+    assert.equal(new Set(full.map(i=>i.id)).size,full.length);
+    assert.equal(raidStatus(raidStops[0]),'ID unbekannt');
+    profile.locks=[{name:'Onyxia',until:5000,done:1,total:1,kills:['<x>']}];
+    assert.match(raidStatus(raidStops[0],1000),/1\\/1 Bosse/);
+    assert.ok(raidStatus(raidStops[0],1000).includes('&lt;x&gt;'));
+    assert.match(raidStatus(raidStops[0],5000000),/Reset vorbei/);
+    assert.throws(()=>readLocks({raidTime:3,locks:[{name:'Onyxia',until:-1}]}));
+    assert.equal(readLocks({raidTime:3,locks:[]}).locks.length,0);
+    assert.ok(farmGroups().some(([z,list])=>z==='Scholomance'&&list.includes(find(16684))));
+    const plan=planRoute(farmGroups(),60,'set',times);
+    assert.ok(plan.minutes<=60&&plan.score>0);
+    assert.ok(plan.picks.every(r=>r.goals.every(g=>t0Keys.has(catalog[g.id].id))));
+    assert.equal(planRoute(farmGroups(),5,'value',times).minutes,0);
     console.log(spec,'gear, imports, icons and set bonuses OK');
   `,{fs,assert,console,document:{documentElement:{dataset:{spec}},querySelectorAll:()=>[]},localStorage:{getItem:()=>null}});
 }

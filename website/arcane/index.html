@@ -15,9 +15,10 @@
 <link rel="stylesheet" href="/companion.css">
 <script defer src="/items.js?v=20261214"></script>
 <link rel="stylesheet" href="/atlas.css?v=15">
-<script defer src="/companion.js?v=13"></script>
-<script defer src="/endgame.js?v=13"></script>
-<script defer src="/app.js?v=14"></script>
+<script defer src="/companion.js?v=17"></script>
+<script defer src="/endgame.js?v=17"></script>
+<script defer src="/planner.js?v=17"></script>
+<script defer src="/app.js?v=17"></script>
 </head>
 <body id="top">
 <div class="realm" aria-hidden="true"><div class="weather"></div></div>
@@ -58,11 +59,16 @@
   <span><strong>Magister’s Regalia</strong><small>3er-Bonus · +18 Zaubermacht</small></span>
   <b>T0-Farmroute öffnen</b>
 </a>
+<div class="pl-session"><div class="pl-tools">
+<label>Zeitbudget<select id="minutes"><option value="30">30 Min.</option><option value="60" selected>60 Min.</option><option value="120">120 Min.</option></select></label>
+<label>Fokus<select id="focus-mode"><option value="value">Offene Upgrades</option><option value="fast">Kürzester Run</option><option value="power">Zaubermacht</option><option value="set">Magister · T0</option></select></label></div>
+<div id="today" aria-live="polite"></div><details><summary>Run-Zeiten anpassen (Min.)</summary><div id="durations"></div></details></div>
 <div id="plans"></div></section>
 <section class="panel" id="raids" aria-label="Raidroute"></section>
 <section class="panel" id="gear">
 <nav class="stages" aria-label="Ausrüstungsziel"><a href="#gear">Pre-BiS</a><a href="#sets">T0 &amp; T0.5</a><a href="#raid-gear">Raid-BiS</a></nav>
 <div id="stage-note"></div>
+<div class="pl-bar"><button id="optimize">Gear optimieren →</button><a href="#dungeons">Heute farmen</a></div>
 <div class="heading"><i data-icon="shield"></i><h2 id="list-title">Pre-BiS</h2><span id="results" role="status"></span>
 <label class="toggle"><input id="hide" type="checkbox" role="switch">Nur offene</label></div>
 <div class="tools">

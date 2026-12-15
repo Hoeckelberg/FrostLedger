@@ -1,3 +1,4 @@
+local _, ledger = ...
 local EQUIPMENT_SLOTS = { 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 }
 local WAIT_SECONDS = 0.4
 local MAX_ATTEMPTS = 11
@@ -113,6 +114,9 @@ local targets = {
     280455,278495,280454,278539,280450,278210,280451,278389,280452,
     278395,278304,17067,278226,278659,280453,19595
 }
+ledger.quote = quote
+ledger.targets = {}
+for _,id in ipairs(targets) do ledger.targets[id]=true end
 local function extraProgress()
     local count = C_Item and C_Item.GetItemCount or GetItemCount
     local function has(id)
@@ -156,8 +160,9 @@ local function capture(requested)
     local name, level, locale = UnitName("player"), UnitLevel("player"), GetLocale()
     if not name or not level or level < 1 then return nil, pending, #items end
     local success, extra = pcall(extraProgress)
+    local okRaid, raids = pcall(ledger.snapshot)
     local json = '{"fl":1,"name":' .. quote(name) .. ',"realm":' .. quote(playerRealm()) .. ',"level":' .. level
-        .. ',"locale":' .. quote(locale) .. (success and extra or "") .. ',"items":[' .. table.concat(items, ",") .. ']}'
+        .. ',"locale":' .. quote(locale) .. (success and extra or "") .. (okRaid and raids or "") .. ',"items":[' .. table.concat(items, ",") .. ']}'
     return json, pending, #items
 end
 
@@ -257,7 +262,9 @@ end
 
 SLASH_FROSTLEDGER1 = "/fledger"
 SLASH_FROSTLEDGER2 = "/frostledger"
-SlashCmdList.FROSTLEDGER = exportEquipment
+SlashCmdList.FROSTLEDGER = function(msg)
+    if not ledger.command(msg:lower()) then exportEquipment() end
+end
 
 local function createMinimapButton()
     local button = CreateFrame("Button", "FrostLedgerMinimapButton", Minimap)
@@ -283,6 +290,7 @@ local function createMinimapButton()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("Frost Ledger")
         GameTooltip:AddLine("Linksklick: Ausrüstung exportieren", 1, 1, 1)
+        GameTooltip:AddLine("/fledger help · Loot & Vergleich", .6,.8,1)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function(self)

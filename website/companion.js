@@ -39,7 +39,7 @@ function validate(raw){
  if(items.some(i=>i.slot===16&&i.two)&&seen.has(17))throw Error();
  const owned=p.owned??[];
  if(!Array.isArray(owned)||owned.length>100||owned.some(id=>!Number.isInteger(id)||id<1||id>9999999))throw Error();
- return {name:p.name,realm:p.realm,level:p.level,items,owned:[...new Set(owned)],onyxia:p.onyxia===true,date:Date.now()};
+ return {...readLocks(p),name:p.name,realm:p.realm,level:p.level,items,owned:[...new Set(owned)],onyxia:p.onyxia===true,date:Date.now()};
 }
 function compare(g){
  if(!profile || worn(gearKey(g.id)))return null;
@@ -77,7 +77,7 @@ function stats(i){
 }
 function tooltip(g){
  const i=catalog[g.id];
- return '<strong class="q'+i.q+'">'+escape(g.name)+'</strong><br>'+escape(g.slot)+' · '+escape(g.type)+'<div>'+stats(i)+'</div>'+(effects[g.id]||'')+(i.zone?'<br>'+escape(i.boss)+(i.rate?' · '+fmt(i.rate)+' %':''):'')+summaryDelta(g);
+ return '<strong class="q'+i.q+'">'+escape(g.name)+'</strong><br>'+escape(g.slot)+' · '+escape(g.type)+'<div>'+stats(i)+'</div>'+(effects[g.id]||'')+(i.zone?'<br>'+escape(i.boss||g.how)+(i.rate?' · '+fmt(i.rate)+' %':''):'')+summaryDelta(g);
 }
 function comparison(g){
  const c=compare(g);
@@ -115,9 +115,9 @@ function modal(title,html){
  byId('modal').scrollTop=0;
 }
 function importGear(){
- modal('Gear importieren',`<ol><li><a href="/FrostLedger.zip?v=1.3.0" download>Frost Ledger 1.3 herunterladen</a> und den Ordner <code>FrostLedger</code> nach <code>_forever_\\Interface\\AddOns</code> entpacken.</li><li>WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Frost-Ledger-Symbol an der Minimap klicken oder <code>/fledger</code> eingeben.</li><li>Mit Strg+A und Strg+C kopieren und hier einfügen.</li></ol>
+ modal('Gear importieren',`<ol><li><a href="/FrostLedger-1.7.0.zip" download>Frost Ledger 1.7 herunterladen</a> und den Ordner <code>FrostLedger</code> nach <code>_forever_\\Interface\\AddOns</code> entpacken.</li><li>WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Frost-Ledger-Symbol an der Minimap klicken oder <code>/fledger</code> eingeben.</li><li>Mit Strg+A und Strg+C kopieren und hier einfügen.</li></ol>
  <textarea id="json" maxlength="65000" aria-label="Gear-Export" placeholder='{"fl":1, …}'></textarea>
- <small>Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.3 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie den Onyxia-Zugang. Nach Änderungen erneut exportieren.</small>
+ <small>Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.7 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie Onyxia-Zugang und geladene Raid-IDs. /fledger frost oder /fledger arcane stellt den Tooltip ein. Nach Änderungen erneut exportieren.</small>
  <p role="alert" id="error"></p><button class="primary" id="apply">Import prüfen</button>`);
  byId('json').focus({preventScroll:true});
  byId('apply').onclick=()=>{
@@ -128,7 +128,7 @@ function importGear(){
 }
 function inspectGear(p,preview=false){
  modal(preview?'Import prüfen':'Mein Gear',`<h3>${escape(p.name)} · ${escape(p.realm)}</h3><p>Stufe ${p.level} · ${p.items.length} Items · ${new Date(p.date).toLocaleString('de-DE')}</p>
- <p>${p.onyxia?'✓ Onyxia-Zugang erkannt · ':''}${p.owned?.length||0} zusätzliche Ziele im Gepäck</p>
+ <p>${p.onyxia?'✓ Onyxia-Zugang erkannt · ':''}${p.owned?.length||0} zusätzliche Ziele im Gepäck · ${p.locks?p.locks.length+" Raid-IDs":"Keine Raid-Daten"}</p>
  <p>Verglichen werden passive Itemwerte. Prüfe besonders Frost- und Arkanboni und Trefferchance im Spiel. Bei einem Wechsel zählen auch die festen SP- und Hit-Boni von Magister, Sorcerer und Manaflare. Procs und Verzauberungen werden nicht separat berechnet. Änderungen gelten bis zum nächsten Import.</p>
  <form id="edits">${p.items.map((i,n)=>`<details><summary>${slotNames[i.slot]} · <b>${escape(i.name)}</b>${i.review?' · Werte prüfen':''}<small>${stats(i)}</small></summary><div class="values">${fields.map(k=>`<label>${labels[k]}${unit(k)}<input type="number" step="0.01" min="0" max="10000" required name="${n}-${k}" value="${i[k]}"></label>`).join('')}</div>${i.review?'<label><input type="checkbox" name="confirm-'+n+'"> Werte geprüft</label>':''}</details>`).join('')}
  <div class="actions"><button class="primary">${preview?'Gear übernehmen':'Werte speichern'}</button><button type="button" id="remove">${preview?'Zurück':'Import entfernen'}</button></div></form>`);
@@ -163,22 +163,14 @@ function dropOdds(rate,count){
  return {per,total:percent+' % für ≥ 1 Drop nach '+count+(count===1?' Versuch':' Versuchen')};
 }
 function renderPlans(){
- const groups=new Map();
- for(const g of preItems){
-  const zone=catalog[g.id].zone;
-  if(!zone)continue;
-  if(!groups.has(zone))groups.set(zone,[]);
-  groups.get(zone).push(g);
- }
- const score=list=>list.reduce((v,g)=>v+priority(g),0);
- const order=[...groups].sort((a,b)=>score(b[1])-score(a[1]));
- byId('plans').innerHTML='<p>'+(profile?'Reihenfolge nach offenen Zielen mit einem möglichen Vorteil oder Spezialeffekt. Pro Ziel zählen Nutzenpunkte plus ein Punkt je 10 zusätzliche SP der aktiven Zauberschule. Verluste anderer Werte separat prüfen.':'Reihenfolge nach der Summe der Nutzenpunkte offener Ziele. Importiere dein Gear für persönliche Empfehlungen.')+'</p><p>Zähle pro Item nur Versuche mit einer tatsächlichen Lootchance, etwa einen Kill des angegebenen Bosses. Die Schätzung für mindestens einen Drop setzt unabhängige Versuche mit gleicher Rate voraus. Für deinen nächsten Kill gilt weiterhin die Einzelchance. Lootwürfe sind nicht eingerechnet.</p>'+
- order.map(([zone,list],index)=>`<section class="zone"><h3>${zone}${!index&&score(list)>0?' <small>Empfehlung</small>':''}</h3>
- <small>${list.filter(g=>priority(g)>0).length} Farmziele · ${list.filter(g=>completed(gearKey(g.id))).length}/${list.length} erhalten</small>
- ${list.sort((a,b)=>priority(b)-priority(a)).map(g=>{
+ const {rows,value,picks}=sessionPlan();
+ byId('plans').innerHTML='<details><summary>Wie wird geplant?</summary><p>Offene Upgrades zählen nach Guide-Nutzen plus einem Punkt pro 10 zusätzlichen SP. Der SP-Fokus addiert positive Einzelvergleiche, auch für konkurrierende Slots. T0 zählt offene Magister-Ziele einschließlich Alternativen. Dropchancen sind separat und unabhängig, nur tatsächliche Lootchancen als Versuche zählen.</p></details>'+
+ rows.map(({zone,list,minutes},index)=>`<section class="zone" tabindex="-1" id="zone-${index}"><h3>${zone} · ${minutes} Min.${picks.includes(rows[index])?' <small>Empfehlung</small>':''}</h3>
+ <small>${list.filter(g=>value(g)>0).length} Farmziele · ${list.filter(g=>completed(gearKey(g.id))).length}/${list.length} erhalten</small>
+ ${list.sort((a,b)=>value(b)-value(a)).map(g=>{
  const i=catalog[g.id],count=attempts[g.id]||0;
  const odds=dropOdds(i.rate,count);
- return `<div class="target"><div>${icon(itemIcons[g.id])}<button data-go="${g.id}">${escape(g.name)}</button>${summaryDelta(g)}<small>${escape(i.boss)} · ${completed(gearKey(g.id))?'Erhalten':priority(g)?'Nutzen: '+impactLabels[g.impact]:'Vergleich prüfen'}</small></div>
+ return `<div class="target"><div>${icon(itemIcons[g.id])}<button data-go="${g.id}">${escape(g.name)}</button>${summaryDelta(g)}<small>${escape(i.boss||g.how)} · ${completed(gearKey(g.id))?'Erhalten':priority(g)?'Nutzen: '+impactLabels[g.impact]:'Vergleich prüfen'}</small></div>
  <div class="rates">${external(odds.per,linkFor(g))}<small>${escape(odds.total)}</small></div>
  <div class="counter"><button data-run="${g.id}" data-add="-1" aria-label="Versuch entfernen für ${escape(g.name)}" ${count?'':'disabled'}>−</button><output>${count}</output><button data-run="${g.id}" data-add="1" aria-label="Versuch hinzufügen für ${escape(g.name)}">+</button></div></div>`;
  }).join('')}</section>`).join('')+'<p>Schätzwerte aus Wowhead Forever, abgerufen am 14.12.2026. Klick auf eine Rate öffnet das Item. Versuche werden für beide Spezialisierungen gemeinsam gespeichert.</p>';
@@ -199,9 +191,10 @@ function initCompanion(){
    }
   }else if(go){
    byId('filter').value='all';byId('search').value='';byId('hide').checked=false;
-   chooseStage('gear');expandedItem=go;buildGear();
+   const destination=preItems.some(g=>g.id===go)?'gear':'sets';
+   chooseStage(destination);expandedItem=go;buildGear();
    window.addEventListener('hashchange',()=>{const el=document.querySelector('[data-item="'+go+'"]');el?.focus();el?.scrollIntoView({block:'center'})},{once:true});
-   location.hash='gear';
+   location.hash=destination;
   }
  };
  const tip=byId('tip');

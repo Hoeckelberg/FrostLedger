@@ -144,3 +144,26 @@ footer.wrap{padding:15px 20px}
 
 
 
+.pl-session,.pl-dashboard,.pl-bar{margin:16px var(--pad);padding:16px;border:1px solid var(--rim);border-radius:8px;background:linear-gradient(115deg,var(--soft),transparent)}
+.pl-bar,.pl-tools,.pl-swap,.pl-icons{display:flex;align-items:center;gap:12px}
+.pl-bar{padding:0;border:0;background:none;flex-wrap:wrap;gap:20px}
+.pl-bar button{padding:10px 15px;min-height:44px;background:var(--soft);border:1px solid var(--ice);border-radius:6px;color:var(--ice);font-weight:600;cursor:pointer}
+.pl-bar button:hover,.pl-swap:hover{background:var(--shade);color:var(--ink)}
+.pl-tools{flex-wrap:wrap;margin-bottom:16px}
+.pl-tools label{flex:1 1 155px;color:var(--muted);font-size:14px}
+.pl-tools select,#durations input{display:block;width:100%;margin-top:5px;background:var(--shade);color:var(--ink);border:1px solid var(--rim);padding:9px;border-radius:5px;font:inherit;min-height:42px}
+.pl-swap{justify-content:space-between;padding:13px 0;border-top:1px solid var(--edge);text-decoration:none;font-weight:600;color:var(--ice);line-height:1.45}
+.pl-swap span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}
+.pl-swap b,#today strong,.pl-warn{color:var(--gold)}
+.pl-swap img{width:34px;height:34px;border-radius:5px}
+.pl-icons{gap:4px;flex-wrap:wrap;max-width:112px}
+.pl-session small,.pl-dashboard small,.pl-swap small,#result small{display:block;color:var(--muted);font-size:14px;line-height:1.55;font-weight:400}
+.pl-dashboard>small,#today strong{display:block;margin-bottom:12px}
+#dungeons summary,.pl-dashboard summary{cursor:pointer;color:var(--ice);padding:12px 0;font-size:14px}
+#durations,.pl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;font-size:14px}
+.pl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-stats>div{background:var(--soft);border-radius:6px;padding:12px}
+.pl-stats b{font-size:21px}
+#result .pl-swap{justify-content:start}
+.zone,.raid-stop{scroll-margin-top:24px}
+@media(max-width:540px){.pl-session,.pl-dashboard{padding:12px}.pl-icons{max-width:34px}.pl-swap{font-size:14px}.pl-tools label{flex-basis:100%}.pl-bar{gap:12px;font-size:14px}}
