@@ -40,6 +40,14 @@ jobs:
           cp -R website/. public/site/
           printf '%s\n' "$GITHUB_SHA" > public/site/revision.txt
           for file in public/site/index.html public/site/arcane/index.html; do
+            # The live proxy drops query strings. Ship this small stylesheet with its markup.
+            sed -i '/href="\/atlas\.css[?]/{
+              i <style>
+              r public/site/atlas.css
+              a </style>
+              d
+            }' "$file"
+            grep -q '^\.project-links{' "$file"
             sed -i "s|<head>|<head><meta name=\"ledger-revision\" content=\"$GITHUB_SHA\">|" "$file"
             grep -q "$GITHUB_SHA" "$file"
           done
