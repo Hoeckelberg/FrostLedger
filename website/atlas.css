@@ -167,3 +167,14 @@ footer.wrap{padding:15px 20px}
 #result .pl-swap{justify-content:start}
 .zone,.raid-stop{scroll-margin-top:24px}
 @media(max-width:540px){.pl-session,.pl-dashboard{padding:12px}.pl-icons{max-width:34px}.pl-swap{font-size:14px}.pl-tools label{flex-basis:100%}.pl-bar{gap:12px;font-size:14px}}
+
+#language{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;min-height:36px;border-radius:6px;border:1px solid var(--rim);background:var(--card);color:var(--muted);font:600 12px/1 system-ui;cursor:pointer}
+#language:hover,#language:focus-visible{background:var(--soft);border-color:var(--ice)}
+#language svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;margin-right:2px}
+#language i{font-style:normal;opacity:.5}
+html[lang=en] #language span[lang=en],html[lang=de] #language span[lang=de]{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.mast .switch{margin-right:12px}
+.mast nav:first-of-type{margin-inline:auto}
+@media(max-width:940px){.mast .wrap{flex-wrap:wrap;height:auto;padding-top:9px}.mast nav:first-of-type{order:3;justify-content:space-between;width:100%;height:44px}.mast .switch{margin-left:auto;margin-right:8px}}
+@media(max-width:520px){#language svg,.mast .switch i{display:none}#language{min-height:36px;padding:0 6px;gap:2px;font-size:11px}.mast .brand{gap:4px}.mast .switch{margin-right:5px}}
+@media(max-width:385px){.mast .brand i{display:none}.mast .brand{font-size:15px}.mast .switch a{padding:7px 4px}}

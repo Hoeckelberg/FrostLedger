@@ -3,7 +3,7 @@ const profileKey='ledger-equipped-v1',runKey='ledger-attempts-v1';
 const slotNames={1:'Kopf',2:'Hals',3:'Schultern',5:'Brust',6:'Gürtel',7:'Beine',8:'Füße',9:'Handgelenke',10:'Hände',11:'Ring',12:'Ring',13:'Trinket',14:'Trinket',15:'Rücken',16:'Waffe',17:'Nebenhand',18:'Zauberstab'};
 const labels={sp:'Zaubermacht',[spec]:spec==='frost'?'Frostschaden':'Arkanschaden',hit:'Trefferchance',crit:'Kritische Treffer',int:'Intelligenz',sta:'Ausdauer'};
 const fields=Object.keys(labels);
-const fmt=n=>Number(n.toFixed(2)).toLocaleString('de-DE');
+const fmt=n=>Number(n.toFixed(2)).toLocaleString(ledgerLocale());
 const sign=n=>(n>0?'+':'')+fmt(n);
 const unit=k=>['hit','crit'].includes(k)?' %':'';
 const bonus=i=>i.sp+i[spec];
@@ -93,7 +93,7 @@ function comparison(g){
 }
 function save(key,value){
  try{localStorage.setItem(key,JSON.stringify(value));return true}
- catch{alert('Browserspeicher nicht verfügbar. Änderungen wurden nicht gespeichert.');return false}
+ catch{alert(ledgerText('Browserspeicher nicht verfügbar. Änderungen wurden nicht gespeichert.'));return false}
 }
 function refreshProfile(){
  try{profile=JSON.parse(localStorage.getItem(profileKey)||'null');attempts=JSON.parse(localStorage.getItem(runKey)||'{}')}catch{profile=null;attempts={}}
@@ -103,7 +103,7 @@ function refreshProfile(){
  byId('identity').textContent=profile?profile.name+' · '+profile.realm+' · Stufe '+profile.level:'Dein Charakter';
  byId('inspect').hidden=!profile;
  const top=profile&&stageItems().filter(g=>gain(g)>0&&!completed(gearKey(g.id))).sort((a,b)=>gain(b)-gain(a))[0];
- byId('summary').textContent=profile?'Import '+new Date(profile.date).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+(top?' · '+top.name+' (+'+fmt(gain(top))+' SP)': ' · '+profile.items.length+' Items'):'Mit /fledger aus WoW übernehmen und direkt vergleichen.';
+ byId('summary').textContent=profile?'Import '+new Date(profile.date).toLocaleString(ledgerLocale(),{dateStyle:'short',timeStyle:'short'})+(top?' · '+top.name+' (+'+fmt(gain(top))+' SP)': ' · '+profile.items.length+' Items'):'Mit /fledger aus WoW übernehmen und direkt vergleichen.';
 }
 function redraw(){
  refreshProfile();buildGear();buildRoute();renderPlans();
@@ -127,14 +127,14 @@ function importGear(){
  };
 }
 function inspectGear(p,preview=false){
- modal(preview?'Import prüfen':'Mein Gear',`<h3>${escape(p.name)} · ${escape(p.realm)}</h3><p>Stufe ${p.level} · ${p.items.length} Items · ${new Date(p.date).toLocaleString('de-DE')}</p>
+ modal(preview?'Import prüfen':'Mein Gear',`<h3>${escape(p.name)} · ${escape(p.realm)}</h3><p>Stufe ${p.level} · ${p.items.length} Items · ${new Date(p.date).toLocaleString(ledgerLocale())}</p>
  <p>${p.onyxia?'✓ Onyxia-Zugang erkannt · ':''}${p.owned?.length||0} zusätzliche Ziele im Gepäck · ${p.locks?p.locks.length+" Raid-IDs":"Keine Raid-Daten"}</p>
  <p>Verglichen werden passive Itemwerte. Prüfe besonders Frost- und Arkanboni und Trefferchance im Spiel. Bei einem Wechsel zählen auch die festen SP- und Hit-Boni von Magister, Sorcerer und Manaflare. Procs und Verzauberungen werden nicht separat berechnet. Änderungen gelten bis zum nächsten Import.</p>
  <form id="edits">${p.items.map((i,n)=>`<details><summary>${slotNames[i.slot]} · <b>${escape(i.name)}</b>${i.review?' · Werte prüfen':''}<small>${stats(i)}</small></summary><div class="values">${fields.map(k=>`<label>${labels[k]}${unit(k)}<input type="number" step="0.01" min="0" max="10000" required name="${n}-${k}" value="${i[k]}"></label>`).join('')}</div>${i.review?'<label><input type="checkbox" name="confirm-'+n+'"> Werte geprüft</label>':''}</details>`).join('')}
  <div class="actions"><button class="primary">${preview?'Gear übernehmen':'Werte speichern'}</button><button type="button" id="remove">${preview?'Zurück':'Import entfernen'}</button></div></form>`);
  byId('remove').onclick=()=>{
    if(preview)return importGear();
-   if(confirm('Importiertes Gear entfernen? Manuelle Haken und Runs bleiben bestehen.')&&save(profileKey,null)){byId('modal').close();redraw()}
+   if(confirm(ledgerText('Importiertes Gear entfernen? Manuelle Haken und Runs bleiben bestehen.'))&&save(profileKey,null)){byId('modal').close();redraw()}
  };
  byId('edits').onsubmit=e=>{
    e.preventDefault();

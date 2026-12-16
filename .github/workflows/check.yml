@@ -41,11 +41,11 @@ jobs:
           cp -R website/. public/site/
           printf '%s\n' "$GITHUB_SHA" > public/site/revision.txt
           # Use a new path for the coordinated planner scripts (the proxy ignores ?v=).
-          cat public/site/{companion,endgame,planner,app}.js > public/site/ledger-17.js
-          node --check public/site/ledger-17.js
+          cat public/site/{companion,endgame,planner,app}.js > public/site/ledger-18.js
+          node --check public/site/ledger-18.js
           for file in public/site/index.html public/site/arcane/index.html; do
-            sed -i -E '/<script defer src="\/(companion|endgame|planner)\.js[?]/d;s|/app.js[?]v=17|/ledger-17.js|' "$file"
-            grep -q 'ledger-17.js' "$file"
+            sed -i -E '/<script defer src="\/(companion|endgame|planner)\.js[?]/d;s|/app.js[?]v=17|/ledger-18.js|' "$file"
+            grep -q 'ledger-18.js' "$file"
             # The live proxy drops query strings. Ship this small stylesheet with its markup.
             sed -i '/href="\/atlas\.css[?]/{
               i <style>

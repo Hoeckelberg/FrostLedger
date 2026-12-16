@@ -74,7 +74,7 @@ function buildGear() {
     const route = routes.find(entry => entry.id === gear.route);
     const searchable = [gear.name,gear.slot,gear.how,gear.type,gear.boss,route?.name,route?.zone].join(' ');
     return (source === 'all' || source === gear.type) &&
-      (!openOnly || !completed(gearKey(gear.id))) && normalize(searchable).includes(query);
+      (!openOnly || !completed(gearKey(gear.id))) && (normalize(searchable).includes(query)||normalize(ledgerText(searchable)).includes(query)||[gear.slot,gear.type,gear.how].some(x=>normalize(ledgerText(x||"")).includes(query)));
   }).sort((a,b) => byId('sort').value==='slot'?slotOrder(a)-slotOrder(b):byId('sort').value==='power' ? gain(b)-gain(a) || b.impact-a.impact : fast ? a.effort-b.effort || b.impact-a.impact : b.impact-a.impact || a.effort-b.effort);
   byId('results').textContent = visible.length + (visible.length === 1 ? ' Item' : ' Items');
   byId('gear-list').innerHTML = visible.map(gear => {
@@ -213,7 +213,7 @@ document.addEventListener('change', event => {
   const changes = {[key]:event.target.checked};
   if(key.startsWith('step:ony:'))changes['access:ony']=false;
   if(key==='access:ony'){
-    if(!event.target.checked && !progress['access:ony'] && !confirm('Die Haken der Onyxia-Questreihe zurücksetzen?')){event.target.checked=true;return;}
+    if(!event.target.checked && !progress['access:ony'] && !confirm(ledgerText('Die Haken der Onyxia-Questreihe zurücksetzen?'))){event.target.checked=true;return;}
     onyRoute.steps.forEach((_,i)=>{
       const step=stepKey('ony',i);
       if(event.target.checked)changes['prior:'+step]=progress[step]===true;

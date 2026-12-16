@@ -148,12 +148,12 @@ function preparation(){
  prepLabels.map((label,i)=>'<label class="raid-task"><input type="checkbox" data-prep="'+i+'" '+(checks[i]===true?'checked':'')+'>'+label+'</label>').join('')+'</details>';
 }
 function dashboard(){
- return `<div class="pl-dashboard"><small>${profile?.locks?'ID-Stand vom '+new Date(profile.raidTime*1000).toLocaleString('de-DE')+' · Nach dem Raid neu importieren.':'Für Raid-IDs mit /fledger neu exportieren, sobald die Raidinfo geladen ist.'}</small>
+ return `<div class="pl-dashboard"><small>${profile?.locks?'ID-Stand vom '+new Date(profile.raidTime*1000).toLocaleString(ledgerLocale())+' · Nach dem Raid neu importieren.':'Für Raid-IDs mit /fledger neu exportieren, sobald die Raidinfo geladen ist.'}</small>
  ${raidStops.map((r,n)=>{
  const targets=raidItems.filter(g=>g.type===r.source&&!completed(gearKey(g.id)));
  return `<a class="pl-swap" href="#raid-stop-${n}" data-stop="${n}"><span>${r.title}<small id="lock-${n}">${raidStatus(r)}</small></span><b>${targets.length} Ziele</b></a>`;
  }).join('')}
- ${profile?.locks?.length?'<details><summary>Alle importierten IDs</summary>'+profile.locks.map(l=>'<p>'+escape(l.name)+' · '+l.done+'/'+l.total+' · Reset '+new Date(l.until*1000).toLocaleString('de-DE')+'</p>').join('')+'</details>':''}${preparation()}</div>`;
+ ${profile?.locks?.length?'<details><summary>Alle importierten IDs</summary>'+profile.locks.map(l=>'<p>'+escape(l.name)+' · '+l.done+'/'+l.total+' · Reset '+new Date(l.until*1000).toLocaleString(ledgerLocale())+'</p>').join('')+'</details>':''}${preparation()}</div>`;
 }
 function initPlanner(){
  byId('raids').addEventListener('change',e=>{

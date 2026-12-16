@@ -7,7 +7,7 @@ for (const spec of ['arcane','frost']) {
   for (const url of ['https://www.curseforge.com/wow/addons/frost-ledger','https://github.com/Hoeckelberg/FrostLedger']) {
     assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'),spec+' missing '+url);
   }
-  const sources = ['arcane/magister', spec==='arcane'?'arcane/data':'data',
+  const sources = ['language','arcane/magister', spec==='arcane'?'arcane/data':'data',
     spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','planner','app'];
   const code = sources.map(f=>fs.readFileSync('website/'+f+'.js','utf8')).join('\n');
   const start = code.indexOf("byId('route-select').innerHTML =");
@@ -61,6 +61,13 @@ for (const spec of ['arcane','frost']) {
     assert.ok(plan.minutes<=60&&plan.score>0);
     assert.ok(plan.picks.every(r=>r.goals.every(g=>t0Keys.has(catalog[g.id].id))));
     assert.equal(planRoute(farmGroups(),5,'value',times).minutes,0);
+    assert.equal(ledgerText('Schultern'),'Shoulders');
+    assert.equal(ledgerText('Schritt 1 abschließen: General Drakkisath besiegen'),'Complete step 1: Defeat General Drakkisath');
+    assert.equal(ledgerText('· LBRS · Firebrand-Zauberwirker oder Zigris. Auch im Auktionshaus.').includes('casters'),true);
+    assert.equal(ledgerText('Magister’s Mantle oder Gloves erhalten'),'Magister’s Mantle or Gloves acquired');
+    assert.equal(ledgerText('2 Farmziele · 0/2 erhalten'),'2 targets · 0/2 acquired');
+    document.documentElement.lang='de';
+    assert.equal(ledgerText('Schultern'),'Schultern');
     console.log(spec,'gear, imports, icons and set bonuses OK');
-  `,{fs,assert,console,document:{documentElement:{dataset:{spec}},querySelectorAll:()=>[]},localStorage:{getItem:()=>null}});
+  `,{fs,assert,console,document:{addEventListener:()=>{},documentElement:{dataset:{spec}},querySelectorAll:()=>[]},localStorage:{getItem:()=>null}});
 }
