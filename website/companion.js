@@ -39,7 +39,7 @@ function validate(raw){
  if(items.some(i=>i.slot===16&&i.two)&&seen.has(17))throw Error();
  const owned=p.owned??[];
  if(!Array.isArray(owned)||owned.length>100||owned.some(id=>!Number.isInteger(id)||id<1||id>9999999))throw Error();
- return {...readLocks(p),name:p.name,realm:p.realm,level:p.level,items,owned:[...new Set(owned)],onyxia:p.onyxia===true,date:Date.now()};
+ return {...readLocks(p),...(validVersion(p.addonVersion)?{addonVersion:p.addonVersion}:{}),name:p.name,realm:p.realm,level:p.level,items,owned:[...new Set(owned)],onyxia:p.onyxia===true,date:Date.now()};
 }
 function compare(g){
  if(!profile || worn(gearKey(g.id)))return null;
@@ -103,9 +103,10 @@ function refreshProfile(){
  byId('identity').textContent=profile?profile.name+' · '+profile.realm+' · Stufe '+profile.level:'Dein Charakter';
  byId('inspect').hidden=!profile;
  const top=profile&&stageItems().filter(g=>gain(g)>0&&!completed(gearKey(g.id))).sort((a,b)=>gain(b)-gain(a))[0];
- byId('summary').textContent=profile?'Import '+new Date(profile.date).toLocaleString(ledgerLocale(),{dateStyle:'short',timeStyle:'short'})+(top?' · '+top.name+' (+'+fmt(gain(top))+' SP)': ' · '+profile.items.length+' Items'):'Mit /fledger aus WoW übernehmen und direkt vergleichen.';
+ byId('summary').textContent=profile?'Import '+new Date(profile.date).toLocaleString(ledgerLocale(),{dateStyle:'short',timeStyle:'short'})+(top?' · '+top.name+' (+'+fmt(gain(top))+' SP)': ' · '+profile.items.length+' Items'):'Mit /mageatlas aus WoW übernehmen und direkt vergleichen.';
 }
 function redraw(){
+ displayVersion();
  refreshProfile();buildGear();buildRoute();renderPlans();
 }
 function modal(title,html){
@@ -115,14 +116,14 @@ function modal(title,html){
  byId('modal').scrollTop=0;
 }
 function importGear(){
- modal('Gear importieren',`<ol><li><a href="/FrostLedger-1.7.0.zip" download>Frost Ledger 1.7 herunterladen</a> und den Ordner <code>FrostLedger</code> nach <code>_forever_\\Interface\\AddOns</code> entpacken.</li><li>WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Frost-Ledger-Symbol an der Minimap klicken oder <code>/fledger</code> eingeben.</li><li>Mit Strg+A und Strg+C kopieren und hier einfügen.</li></ol>
+ modal('Gear importieren',`<ol><li><a href="/MageAtlas-${latestAddon}.zip" download>Mage Atlas ${latestAddon} herunterladen</a> und den Ordner <code>FrostLedger</code> nach <code>_forever_\\Interface\\AddOns</code> entpacken.</li><li>WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Mage-Atlas-Symbol an der Minimap klicken oder <code>/mageatlas</code> eingeben.</li><li>Mit Strg+A und Strg+C kopieren und hier einfügen.</li></ol>
  <textarea id="json" maxlength="65000" aria-label="Gear-Export" placeholder='{"fl":1, …}'></textarea>
- <small>Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.7 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie Onyxia-Zugang und geladene Raid-IDs. /fledger frost oder /fledger arcane stellt den Tooltip ein. Nach Änderungen erneut exportieren.</small>
+ <small>Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.8 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie Onyxia-Zugang und geladene Raid-IDs. /mageatlas frost oder /mageatlas arcane stellt den Tooltip ein. Nach Änderungen erneut exportieren.</small>
  <p role="alert" id="error"></p><button class="primary" id="apply">Import prüfen</button>`);
  byId('json').focus({preventScroll:true});
  byId('apply').onclick=()=>{
   let next;
-  try{next=validate(byId('json').value)}catch{byId('error').textContent='Kein gültiger FrostLedger-Export. Kopiere den vollständigen Text aus /fledger.';return}
+  try{next=validate(byId('json').value)}catch{byId('error').textContent='Kein gültiger Mage-Atlas-Export. Kopiere den vollständigen Text aus /mageatlas.';return}
   inspectGear(next,true);
  };
 }
@@ -134,7 +135,7 @@ function inspectGear(p,preview=false){
  <div class="actions"><button class="primary">${preview?'Gear übernehmen':'Werte speichern'}</button><button type="button" id="remove">${preview?'Zurück':'Import entfernen'}</button></div></form>`);
  byId('remove').onclick=()=>{
    if(preview)return importGear();
-   if(confirm(ledgerText('Importiertes Gear entfernen? Manuelle Haken und Runs bleiben bestehen.'))&&save(profileKey,null)){byId('modal').close();redraw()}
+   if(confirm(ledgerText('Importiertes Gear entfernen? Manuelle Haken und Runs bleiben bestehen.'))&&storeGear(null)){byId('modal').close();redraw()}
  };
  byId('edits').onsubmit=e=>{
    e.preventDefault();
@@ -143,7 +144,7 @@ function inspectGear(p,preview=false){
     for(const k of fields)i[k]=Number(form.get(n+'-'+k));
     if(form.has('confirm-'+n))i.review=false;
    });
-   if(save(profileKey,next)){byId('modal').close();redraw();if(preview){byId('sort').value='power';byId('search').value='';byId('filter').value='all';buildGear();updateMeters()}}
+   if(storeGear(next,preview)){byId('modal').close();redraw();if(preview){byId('sort').value='power';byId('search').value='';byId('filter').value='all';buildGear();updateMeters()}}
  };
 }
 function priority(g){

@@ -8,10 +8,12 @@ for (const spec of ['arcane','frost']) {
     assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'),spec+' missing '+url);
   }
   const sources = ['language','arcane/magister', spec==='arcane'?'arcane/data':'data',
-    spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','planner','app'];
+    spec==='arcane'?'arcane/icons':'draft/icons','items','companion','endgame','planner','journal','app'];
   const code = sources.map(f=>fs.readFileSync('website/'+f+'.js','utf8')).join('\n');
   const start = code.indexOf("byId('route-select').innerHTML =");
   assert.ok(start>0);
+  const store=new Map();
+  const localStorage={get length(){return store.size},key:i=>Array.from(store.keys())[i],getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
   vm.runInNewContext(code.slice(0,start)+`
     assert.equal(raidItems.length,frostMage?16:17);
     assert.equal(setItems.length,16);
@@ -66,8 +68,47 @@ for (const spec of ['arcane','frost']) {
     assert.equal(ledgerText('· LBRS · Firebrand-Zauberwirker oder Zigris. Auch im Auktionshaus.').includes('casters'),true);
     assert.equal(ledgerText('Magister’s Mantle oder Gloves erhalten'),'Magister’s Mantle or Gloves acquired');
     assert.equal(ledgerText('2 Farmziele · 0/2 erhalten'),'2 targets · 0/2 acquired');
+    assert.equal(needsUpdate('1.3.0'),true);
+    assert.equal(needsUpdate('1.7.0'),true);
+    assert.equal(needsUpdate('1.8.0'),false);
+    assert.equal(needsUpdate('1.10.0'),false);
+    assert.equal(needsUpdate(null),null);
+    const first=sample([mk(16686,1),mk(16683,9)]);
+    const second=sample([mk(16686,1),mk(16683,9),mk(16684,10)]);
+    localStorage.setItem('other-site','private');
+    localStorage.setItem(profileKey,JSON.stringify(first));
+    assert.ok(storeGear(second));
+    assert.ok(storeGear(second));
+    assert.equal(readLocal(journalKey,[]).length,1);
+    assert.equal(changedSlots(first,second)[0].slot,10);
+    assert.ok(compareHistory(first,second).includes('18 SP'));
+    assert.equal(sameCharacter(first,{...second,name:'Other'}),false);
+    localStorage.setItem(markKeys[0],JSON.stringify({'raid:eyes':true,'prior:step:ony:0':false}));
+    localStorage.setItem(markKeys[1],JSON.stringify({'gear:set16686':true}));
+    localStorage.setItem(runKey,JSON.stringify({boots:3}));
+    localStorage.setItem(prepKey(),'[true,false,true,false]');
+    const backed={format:'MageAtlas',version:1,saved:Date.now(),data:localData()};
+    assert.ok(!JSON.stringify(backed).includes('private'));
+    const restored=parseBackup(JSON.stringify(backed)).data;
+    assert.equal(restored[journalKey][0].items.length,2);
+    assert.equal(restored[profileKey].items.length,3);
+    assert.deepEqual(restored[markKeys[0]],backed.data[markKeys[0]]);
+    assert.equal(restored[markKeys[1]]['gear:set16686'],true);
+    assert.equal(restored[runKey].boots,3);
+    assert.equal(restored[prepKey()][2],true);
+    assert.throws(()=>parseBackup(JSON.stringify({...backed,version:2})));
+    assert.throws(()=>parseBackup(JSON.stringify({...backed,data:{...backed.data,foreign:true}})));
+    assert.throws(()=>parseBackup(JSON.stringify({...backed,data:{...backed.data,[runKey]:{boots:-2}}})));
+    assert.throws(()=>parseBackup(JSON.stringify({...backed,data:{}})));
+    const realWrite=localStorage.setItem;
+    localStorage.setItem=(k,v)=>{if(k===runKey)throw Error('quota');realWrite(k,v)};
+    assert.equal(commitLocal({[profileKey]:null,[runKey]:{}}),false);
+    localStorage.setItem=realWrite;
+    assert.equal(readLocal(profileKey,null).items.length,3);
+    for(let n=0;n<24;n++)assert.ok(storeGear(n%2?first:second));
+    assert.equal(readLocal(journalKey,[]).length,19);
     document.documentElement.lang='de';
     assert.equal(ledgerText('Schultern'),'Schultern');
     console.log(spec,'gear, imports, icons and set bonuses OK');
-  `,{fs,assert,console,document:{addEventListener:()=>{},documentElement:{dataset:{spec}},querySelectorAll:()=>[]},localStorage:{getItem:()=>null}});
+  `,{fs,assert,console,document:{addEventListener:()=>{},documentElement:{dataset:{spec}},querySelectorAll:()=>[]},localStorage});
 }

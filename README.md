@@ -1,10 +1,14 @@
-<img src="docs/FrostLedger.png" alt="Frost Ledger" width="100" align="right">
+<img src="docs/FrostLedger.png" alt="Mage Atlas" width="100" align="right">
 
-# Frost Ledger
+# Mage Atlas
 
 Plan your next dungeon or raid as an Arcane or Frost Mage in WoW Forever. Import equipped gear, compare potential drops and check how a swap changes your set bonuses.
 
 [Arcane guide](https://frost-ledger-forever.milky-hen-9896.chatgpt.site/arcane/) · [Frost guide](https://frost-ledger-forever.milky-hen-9896.chatgpt.site/) · [Player instructions](docs/README.md) · [Changelog](CHANGELOG.md)
+
+## Mage Atlas 1.8
+
+Run **/mageatlas** in game. Import the export to check your add-on version and compare gear history. Back up both guides in a single JSON file before switching browsers. Restoring replaces local progress after confirmation. The original FrostLedger folder, URLs and /fledger command remain compatible.
 
 ## Local development
 
@@ -16,11 +20,11 @@ python build.py
 python -m http.server 8774 --bind 127.0.0.1 --directory website
 ```
 
-Open [Frost](http://127.0.0.1:8774/) or [Arcane](http://127.0.0.1:8774/arcane/). Copy the folder `addon/FrostLedger` into the Forever client's Interface/AddOns folder for in-game testing. Run `/fledger` outside combat.
+Open [Frost](http://127.0.0.1:8774/) or [Arcane](http://127.0.0.1:8774/arcane/). Copy the folder `addon/FrostLedger` into the Forever client's Interface/AddOns folder for in-game testing. Run `/mageatlas` outside combat.
 
 ## Releases
 
-Run **Frost Ledger release** manually on main to verify the build and CurseForge version lookup without uploading a file. Only a pushed version tag can publish. This check does not verify project write permission.
+Run **Mage Atlas release** manually on main to verify the build and CurseForge version lookup without uploading a file. Only a pushed version tag can publish. This check does not verify project write permission.
 
 - Pull requests run checks and produce test artifacts. Successful pushes to main also deploy the website with its generated add-on download to GitHub Pages under `/FrostLedger/site/`. The existing Sites address serves those files through a Worker. Use the guide links above to keep browser progress on the same origin. The Pages root directs visitors back to that address.
 - For an add-on update, change the TOC version and prepend its notes to CHANGELOG.md. Check the version with `python build.py v1.3.1` using the intended tag. Verify the export in WoW before pushing the tag.

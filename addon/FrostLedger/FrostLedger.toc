@@ -1,7 +1,7 @@
 ## Interface: 16001
-## Title: Frost Ledger
-## Notes: Compare gear, highlight loot and export raid progress for Arcane and Frost Ledger. /fledger
-## Version: 1.7.0
+## Title: Mage Atlas
+## Notes: Compare gear, highlight loot and export raid progress for Arcane and Frost Mages. /mageatlas
+## Version: 1.8.0
 ## SavedVariablesPerCharacter: FrostLedgerOptions
 Assistant.lua
 FrostLedger.lua

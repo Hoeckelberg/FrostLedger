@@ -25,6 +25,12 @@ assert(loadfile("addon/FrostLedger/FrostLedger.lua"))("FrostLedger",ledger)
 assert(ledger.snapshot()=="")
 hooks.OnEvent(nil,"UPDATE_INSTANCE_INFO")
 local json=ledger.snapshot()
+function UnitName()return "Test" end
+function UnitLevel()return 60 end
+function GetLocale()return "enUS" end
+function GetRealmName()return "TestRealm" end
+assert(ledger.capture({}):find('"addonVersion":"1.8.0"',1,true))
+assert(SLASH_FROSTLEDGER1=="/fledger" and SLASH_FROSTLEDGER3=="/mageatlas")
 assert(json:find("1700003600") and json:find('"kills":%["Onyxia"%]') and not json:find("555"))
 hooks.OnEvent(nil,"LOOT_READY")
 hooks.OnEvent(nil,"LOOT_OPENED")

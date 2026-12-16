@@ -91,7 +91,7 @@ local function compare(tip,data)
     local function worn(n) return GetInventoryItemLink("player",n) end
     local two=worn(16) and select(9,C_Item.GetItemInfo(worn(16)))=="INVTYPE_2HWEAPON"
     if two and (slot==17 or (slot==16 and loc~="INVTYPE_2HWEAPON")) then
-        tip:AddLine("Frost Ledger · Einhand + Nebenhand im Optimierer prüfen",.6,.8,1,true)
+        tip:AddLine("Mage Atlas · Einhand + Nebenhand im Optimierer prüfen",.6,.8,1,true)
         return
     end
     local pair=slot==11 or slot==13
@@ -109,7 +109,7 @@ local function compare(tip,data)
         lines[#lines+1]=string.format("%s%+d SP   %+d Int   %+.1f%% Hit   %+.1f%% Krit",
             pair and (n-slot+1)..": " or "",sp-s+after-before,int-i,hit-h+aHit-bHit,crit-c)
     end
-    tip:AddLine("Frost Ledger · "..(options().frost and "Frost" or "Arkan").." · passiv",.55,.82,1)
+    tip:AddLine("Mage Atlas · "..(options().frost and "Frost" or "Arkan").." · passiv",.55,.82,1)
     for _,line in ipairs(lines) do tip:AddLine(line,1,1,1,true) end
     local set=family(id)
     if set then tip:AddLine(set.." × "..counts[set],.85,.75,1) end
@@ -126,7 +126,7 @@ local function loot()
         local id=link and tonumber(link:match("item:(%d+)"))
         if ledger.targets[id] and not seenLoot[id] then
             seenLoot[id]=true
-            print("|cff8ddfffFrost Ledger · Guide-Ziel:|r "..link)
+            print("|cff8ddfffMage Atlas · Guide-Ziel:|r "..link)
         end
     end
 end
@@ -150,7 +150,7 @@ function ledger.command(msg)
     elseif msg=="loot" then o.mute=not o.mute
     elseif msg=="tips" then o.tipsOff=not o.tipsOff
     elseif msg~="help" then return false end
-    print("Frost Ledger · "..(o.frost and "Frost" or "Arkan").." · Loot "..(o.mute and "aus" or "an").." · Tipps "..(o.tipsOff and "aus" or "an"))
-    print("/fledger [arcane | frost | loot | tips] · Ohne Zusatz: Export")
+    print("Mage Atlas · "..(o.frost and "Frost" or "Arkan").." · Loot "..(o.mute and "aus" or "an").." · Tipps "..(o.tipsOff and "aus" or "an"))
+    print("/mageatlas [arcane | frost | loot | tips] · Ohne Zusatz: Export")
     return true
 end

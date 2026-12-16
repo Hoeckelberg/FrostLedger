@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="/icons/inv_crown_02.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frost Ledger · WoW Forever</title>
+<title>Mage Atlas · Frost · WoW Forever</title>
 <meta name="description" content="Plane Dungeonsets und Raid-Ausrüstung für den Frost Mage in WoW Forever. Verfolge Items, Farmrouten und Questschritte.">
 <link rel="preload" href="/frost.webp" as="image">
 <link rel="stylesheet" href="/ledger.css">
@@ -19,12 +19,13 @@
 <script defer src="/companion.js?v=17"></script>
 <script defer src="/endgame.js?v=17"></script>
 <script defer src="/planner.js?v=17"></script>
+<script defer src="/journal.js"></script>
 <script defer src="/app.js?v=17"></script>
 </head>
 <body id="top">
 <div class="realm" aria-hidden="true"><div class="weather"></div></div>
 <header class="mast"><div class="wrap">
-<a class="brand" href="/"><i data-icon="snow"></i>Frost Ledger</a>
+<a class="brand" href="/"><i data-icon="snow"></i>Mage Atlas</a>
 <nav aria-label="Ansicht"><a href="#gear" data-tab="gear"><i data-icon="shield"></i>Gear</a><a href="#dungeons" data-tab="dungeons"><i data-icon="keep"></i>Dungeons</a><a href="#paths" data-tab="paths"><i data-icon="book"></i>Quests</a><a href="#raids" data-tab="raids"><i data-icon="raid"></i>Raids</a></nav>
 <nav class="switch" aria-label="Spezialisierung"><a href="/" aria-current="page"><i data-icon="snow"></i>Frost</a><a href="/arcane/" ><i data-icon="arc"></i>Arcane</a></nav>
 <button id="language" type="button" aria-label="Switch to German"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="de">DE</span><i>/</i><span lang="en">EN</span></button>
@@ -42,7 +43,7 @@
 </section>
 <div class="panel companion">
 <div><strong id="identity">Dein Charakter</strong><small id="summary">Vergleiche dein Gear mit deinen Zielen.</small></div>
-<nav class="project-links" aria-label="Frost Ledger auf anderen Plattformen">
+<nav class="project-links" aria-label="Mage Atlas auf anderen Plattformen">
   <a href="https://www.curseforge.com/wow/addons/frost-ledger" target="_blank" rel="noopener noreferrer" title="Add-on auf CurseForge öffnen (neuer Tab)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>CurseForge
   </a>
@@ -51,6 +52,11 @@
   </a>
 </nav>
 <button id="inspect" hidden>Mein Gear</button><button class="primary" id="importer">Gear importieren</button>
+</div>
+<div class="journal-bar">
+<button id="history-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>Gear-Verlauf</button>
+<button id="backup-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Backup</button>
+<button id="addon-check"></button>
 </div>
 <dialog id="modal" aria-labelledby="modal-title"><form method="dialog"><button aria-label="Schließen">×</button></form><h2 id="modal-title"></h2><div id="body"></div></dialog>
 <div id="tip" hidden></div>
@@ -86,5 +92,5 @@
 <div class="guide"><a href="https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear" target="_blank" rel="noopener noreferrer">Wowhead Gear-Guide</a></div></aside>
 </div>
 </main>
-<footer class="wrap"><span>Frost Ledger · WoW Forever</span><span id="storage">Fortschritt in diesem Browser gespeichert</span></footer>
+<footer class="wrap"><span>Mage Atlas · WoW Forever</span><span id="storage">Fortschritt in diesem Browser gespeichert</span></footer>
 </body></html>

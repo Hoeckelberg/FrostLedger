@@ -255,6 +255,7 @@ byId('route-select').addEventListener('change',event => {
 for (const id of ['filter','sort','hide']) byId(id).addEventListener('change',buildGear);
 byId('search').addEventListener('input',buildGear);
 window.addEventListener('hashchange',followRouteHash);
+initJournal();
 initPlanner();
 initCompanion();
 buildGear();

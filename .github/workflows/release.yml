@@ -1,4 +1,4 @@
-name: Frost Ledger release
+name: Mage Atlas release
 on:
   workflow_dispatch:
   push:
@@ -28,8 +28,8 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: FrostLedger
-          path: FrostLedger-*.zip
+          name: MageAtlas
+          path: MageAtlas-*.zip
       - name: Check Forever API and publish only on tag pushes
         env:
           CF_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -47,5 +47,5 @@ jobs:
             exit 0
           fi
           metadata=$(jq -nc --argjson id "$id" --rawfile notes CHANGELOG.md '{gameVersions:[$id],changelog:$notes,changelogType:"markdown",releaseType:"release"}')
-          curl -fsS -H "$auth" --form-string "metadata=$metadata" -F "file=@FrostLedger-${GITHUB_REF_NAME#v}.zip" "$base/projects/$PROJECT/upload-file" | jq -e '.id'
+          curl -fsS -H "$auth" --form-string "metadata=$metadata" -F "file=@MageAtlas-${GITHUB_REF_NAME#v}.zip" "$base/projects/$PROJECT/upload-file" | jq -e '.id'
 

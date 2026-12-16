@@ -1,3 +1,9 @@
+# 1.8.0
+
+- Frost Ledger is now Mage Atlas. Use /mageatlas or /matlas. Existing installations, settings and /fledger still work.
+- Gear exports include the add-on version so the website can flag updates.
+- The website now compares gear history and backs up progress for both specializations. Keep your backups private.
+
 # 1.7.0
 
 - Guide item comparisons, set changes and loot alerts. Choose /fledger frost or /fledger arcane.

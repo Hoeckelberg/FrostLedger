@@ -32,7 +32,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: addon
-          path: FrostLedger-*.zip
+          path: MageAtlas-*.zip
           if-no-files-found: error
       - name: Prepare production files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

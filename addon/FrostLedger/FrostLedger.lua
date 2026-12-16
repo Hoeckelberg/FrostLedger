@@ -1,4 +1,6 @@
-local _, ledger = ...
+local addonName, ledger = ...
+local metadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+local addonVersion = metadata and metadata(addonName, "Version") or "1.8.0"
 local EQUIPMENT_SLOTS = { 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 }
 local WAIT_SECONDS = 0.4
 local MAX_ATTEMPTS = 11
@@ -161,11 +163,12 @@ local function capture(requested)
     if not name or not level or level < 1 then return nil, pending, #items end
     local success, extra = pcall(extraProgress)
     local okRaid, raids = pcall(ledger.snapshot)
-    local json = '{"fl":1,"name":' .. quote(name) .. ',"realm":' .. quote(playerRealm()) .. ',"level":' .. level
+    local json = '{"fl":1,"addonVersion":' .. quote(addonVersion) .. ',"name":' .. quote(name) .. ',"realm":' .. quote(playerRealm()) .. ',"level":' .. level
         .. ',"locale":' .. quote(locale) .. (success and extra or "") .. (okRaid and raids or "") .. ',"items":[' .. table.concat(items, ",") .. ']}'
     return json, pending, #items
 end
 
+ledger.capture = capture
 local window, exportBox, note
 
 local function showExport(json, itemCount, pending)
@@ -180,7 +183,7 @@ local function showExport(json, itemCount, pending)
 
         local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
         title:SetPoint("TOP", 0, -20)
-        title:SetText("Frost Ledger · Ausrüstung exportieren")
+        title:SetText("Mage Atlas · Ausrüstung exportieren")
 
         exportBox = CreateFrame("EditBox", nil, window, "InputBoxTemplate")
         exportBox:SetHeight(32)
@@ -218,7 +221,7 @@ local function showExport(json, itemCount, pending)
     exportBox:SetText(json)
     if exportBox:GetText() ~= json then
         window:Hide()
-        print("Frost Ledger: Der Export wurde gekürzt. Bitte erneut versuchen.")
+        print("Mage Atlas: Der Export wurde gekürzt. Bitte erneut versuchen.")
         return
     end
     exportBox:SetFocus()
@@ -229,7 +232,7 @@ local currentRequest
 
 local function exportEquipment()
     if InCombatLockdown() then
-        print("Frost Ledger: Bitte nach dem Kampf exportieren.")
+        print("Mage Atlas: Bitte nach dem Kampf exportieren.")
         return
     end
     if window then window:Hide() end
@@ -239,27 +242,29 @@ local function exportEquipment()
     local function attempt(number)
         if currentRequest ~= request then return end
         if InCombatLockdown() then
-            print("Frost Ledger: Export unterbrochen. Bitte nach dem Kampf erneut versuchen.")
+            print("Mage Atlas: Export unterbrochen. Bitte nach dem Kampf erneut versuchen.")
             return
         end
         local ok, json, pending, itemCount = pcall(capture, request)
         if not ok then
-            print("Frost Ledger: Ausrüstung konnte nicht gelesen werden. " .. tostring(json))
+            print("Mage Atlas: Ausrüstung konnte nicht gelesen werden. " .. tostring(json))
         elseif pending > 0 and number < MAX_ATTEMPTS then
-            if number == 1 then print("Frost Ledger: Warte auf Itemdaten …") end
+            if number == 1 then print("Mage Atlas: Warte auf Itemdaten …") end
             C_Timer.After(WAIT_SECONDS, function() attempt(number + 1) end)
         elseif json then
             showExport(json, itemCount, pending)
         elseif pending > 0 then
-            print("Frost Ledger: Ein ausgerüstetes Item ist noch nicht verfügbar. Bitte erneut /fledger eingeben.")
+            print("Mage Atlas: Ein ausgerüstetes Item ist noch nicht verfügbar. Bitte erneut /mageatlas eingeben.")
         else
-            print("Frost Ledger: Keine vollständige Ausrüstung gefunden.")
+            print("Mage Atlas: Keine vollständige Ausrüstung gefunden.")
         end
     end
 
     attempt(1)
 end
 
+SLASH_FROSTLEDGER3 = "/mageatlas"
+SLASH_FROSTLEDGER4 = "/matlas"
 SLASH_FROSTLEDGER1 = "/fledger"
 SLASH_FROSTLEDGER2 = "/frostledger"
 SlashCmdList.FROSTLEDGER = function(msg)
@@ -288,9 +293,9 @@ local function createMinimapButton()
 
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:SetText("Frost Ledger")
+        GameTooltip:SetText("Mage Atlas")
         GameTooltip:AddLine("Linksklick: Ausrüstung exportieren", 1, 1, 1)
-        GameTooltip:AddLine("/fledger help · Loot & Vergleich", .6,.8,1)
+        GameTooltip:AddLine("/mageatlas help · Loot & Vergleich", .6,.8,1)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function(self)

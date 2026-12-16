@@ -1,5 +1,6 @@
 // English UI and guide text. Keep item names, links and saved keys language independent.
 const ledgerEnglish = {
+"Gear-Verlauf":"Gear history",
 "Raid-BiS →":"Raid BiS →",
 "Setbonus":"Set bonus",
 "Magister’s Mantle oder Gloves":"Magister’s Mantle or Gloves",
@@ -10,8 +11,8 @@ const ledgerEnglish = {
 "Stufe 60":"Level 60",
 "Questschritte":"Quest steps",
 "Dein Charakter":"Your character",
-"Mit /fledger aus WoW übernehmen und direkt vergleichen.":"Import your gear with /fledger to compare upgrades.",
-"Frost Ledger auf anderen Plattformen":"Frost Ledger on other platforms",
+"Mit /mageatlas aus WoW übernehmen und direkt vergleichen.":"Import your gear with /mageatlas to compare upgrades.",
+"Mage Atlas auf anderen Plattformen":"Mage Atlas on other platforms",
 "Add-on auf CurseForge öffnen (neuer Tab)":"Open the add-on on CurseForge (new tab)",
 "Quellcode auf GitHub öffnen (neuer Tab)":"Open the source on GitHub (new tab)",
 "Mein Gear":"My gear",
@@ -301,12 +302,12 @@ const ledgerEnglish = {
 "und den Ordner":"and extract the",
 "nach":"folder to",
 "entpacken.":".",
-"Frost Ledger 1.7 herunterladen":"Download Frost Ledger 1.7",
-"WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Frost-Ledger-Symbol an der Minimap klicken oder":"Restart WoW and enable the add-on. Out of combat, click the Frost Ledger minimap icon or type",
+"Mage Atlas 1.7 herunterladen":"Download Mage Atlas 1.7",
+"WoW neu starten und das Add-on aktivieren. Außerhalb des Kampfes auf das Mage-Atlas-Symbol an der Minimap klicken oder":"Restart WoW and enable the add-on. Out of combat, click the Mage Atlas minimap icon or type",
 "eingeben.":".",
 "Mit Strg+A und Strg+C kopieren und hier einfügen.":"Press Ctrl+A, then Ctrl+C and paste the export here.",
 "Gear-Export":"Gear export",
-"Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.7 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie Onyxia-Zugang und geladene Raid-IDs. /fledger frost oder /fledger arcane stellt den Tooltip ein. Nach Änderungen erneut exportieren.":"Importing replaces the active gear for both specs in this browser. Checkmarks and run counts are kept. Version 1.7 also detects target items in your bags, Onyxia attunement and loaded raid lockouts. Use /fledger frost or /fledger arcane for tooltips. Export again after changes.",
+"Der Import ersetzt das aktive Gear für Frost und Arcane in diesem Browser. Manuelle Haken und Runs bleiben bestehen. Version 1.8 erkennt zusätzlich Pre-BiS-, Set- und Raidziele im Gepäck sowie Onyxia-Zugang und geladene Raid-IDs. /mageatlas frost oder /mageatlas arcane stellt den Tooltip ein. Nach Änderungen erneut exportieren.":"Importing replaces the active gear for both specs in this browser. Checkmarks and run counts are kept. Version 1.8 also detects target items in your bags, Onyxia attunement and loaded raid lockouts. Use /mageatlas frost or /mageatlas arcane for tooltips. Export again after changes.",
 "Import prüfen":"Review import",
 "Ohne Import nach Guide-Priorität. Je ein Run pro Flügel. Zeiten sind anpassbare Schätzwerte ohne Anreise. Keine Dropgarantie.":"Without an import, guide priorities apply. One run per wing. Adjust the estimates to suit your group. Travel time excluded. Drops are not guaranteed.",
 
@@ -320,7 +321,7 @@ const ledgerEnglish = {
 "Keine Schätzung":"No estimate",
 "Noch kein Versuch":"No attempts yet",
 "Schätzwerte aus Wowhead Forever, abgerufen am 14.12.2026. Klick auf eine Rate öffnet das Item. Versuche werden für beide Spezialisierungen gemeinsam gespeichert.":"Estimates from Wowhead Forever, accessed on December 14, 2026. Select a rate to open the item. Attempts are shared between specs.",
-"Für Raid-IDs mit /fledger neu exportieren, sobald die Raidinfo geladen ist.":"Once raid info has loaded, export again with /fledger to see lockouts.",
+"Für Raid-IDs mit /mageatlas neu exportieren, sobald die Raidinfo geladen ist.":"Once raid info has loaded, export again with /mageatlas to see lockouts.",
 "ID unbekannt":"Lockout unknown",
 "Raidvorbereitung heute ·":"Today’s raid prep ·",
 "Rüstung repariert und Taschen geleert":"Repair gear and clear bag space",
@@ -474,7 +475,7 @@ const ledgerEnglish = {
 "Werte geprüft":"Stats reviewed",
 "Werte speichern":"Save stats",
 "Import entfernen":"Remove import",
-"Kein gültiger FrostLedger-Export. Kopiere den vollständigen Text aus /fledger.":"Invalid Frost Ledger export. Copy the full text from /fledger.",
+"Kein gültiger Mage-Atlas-Export. Kopiere den vollständigen Text aus /mageatlas.":"Invalid Mage Atlas export. Copy the full text from /mageatlas.",
 "Filter zurücksetzen":"Reset filters",
 "Keine passenden Items.":"No matching items.",
 "Hintergrundanimation starten":"Play background animation",
@@ -513,6 +514,7 @@ function ledgerText(text){
     if(s.endsWith(' erhalten'))return translate(s.slice(0,-9))+' acquired';
     if(s.startsWith('Farmziel · '))return 'Target · '+translate(s.slice('Farmziel · '.length));
     if(s.startsWith('Im Gepäck · '))return 'In bags · '+translate(s.slice('Im Gepäck · '.length));
+    if(/^Mage Atlas [0-9.]+ herunterladen$/.test(s))return 'Download '+s.split(' herunterladen')[0];
     const quest=s.match(/^Schritt (\d+) abschließen: (.+)$/);
     if(quest)return 'Complete step '+quest[1]+': '+translate(quest[2]);
     const token=s.match(/^(.*?) · (Corrupted .+? of the Warden) sichern\. Bei Loren Ravenlock in Hyjal \(68\.6, 47\.6\) „(.+?)“ annehmen\. Zielgebiet (.+?)\. Anschließend zu Loren zurückkehren\.$/);
@@ -590,6 +592,7 @@ function initLanguage(){
     control.title=lang==='en'?'Deutsch':'English';
     meta.content=lang==='de'?deDescription:'Plan dungeon sets and raid upgrades for your '+document.querySelector('h1').textContent+' in WoW Forever. Track gear, farming routes and quest steps.';
     localize(document.body);
+    window.dispatchEvent(new Event('ledger-language'));
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:attributes});
   }
   control.onclick=()=>{
